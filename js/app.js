@@ -427,7 +427,7 @@ function actualizarControlVibracion() {
 function abrirConfiguracion() {
   modalConfiguracion.classList.remove("oculto");
   actualizarControlVibracion();
-  vibracionAtaques.focus();
+  (document.querySelector('#settingsNavigation button[aria-pressed="true"]') || vibracionAtaques).focus();
 }
 
 function cerrarConfiguracion() {

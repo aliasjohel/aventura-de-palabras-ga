@@ -1,13 +1,14 @@
 {
-  "version": "0.4.20",
+  "version": "0.4.21",
   "platform": "pwa",
   "androidVersionCode": 23,
   "changes": [
-    "guest-link-before-switch",
-    "isolated-google-session-verification",
-    "owner-fenced-oauth-callbacks",
-    "safe-cancellation-and-network-errors",
-    "closed-google-test-facebook-email-disabled"
+    "visible-google-link-for-existing-PWA-guests",
+    "explicit-closed-test-enrollment",
+    "categorized-compact-settings",
+    "game-brightness-and-reduced-effects",
+    "development-outfits-hidden-from-ordinary-settings",
+    "facebook-email-not-yet-enabled"
   ],
   "databaseMigrations": 0
 }

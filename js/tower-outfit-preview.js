@@ -54,7 +54,7 @@
   let section,selector,status,button;
   function render(){if(!section)return;const t=labels();for(const n of section.querySelectorAll('[data-preview-label]'))n.textContent=t[n.dataset.previewLabel];selector.value=selected?.id||'';if(!button.disabled)status.textContent=selected?t.ready:t.inactive;}
   function mount(){
-    if(!DEVELOPMENT_OUTFIT_PREVIEW)return;
+    if(!DEVELOPMENT_OUTFIT_PREVIEW||globalThis.AventuraDeveloper?.enabled!==true)return;
     const panel=document.querySelector('#modalConfiguracion .panel-configuracion');if(!panel)return;
     section=document.createElement('fieldset');section.id='towerOutfitPreview';
     section.innerHTML='<legend data-preview-label="title"></legend><p data-preview-label="help"></p><label for="towerOutfitPreviewSelect" data-preview-label="choose"></label><select id="towerOutfitPreviewSelect"><option value="" data-preview-label="off"></option></select><button id="towerOutfitPreviewApply" type="button" data-preview-label="apply"></button><p id="towerOutfitPreviewStatus" role="status" aria-live="polite"></p><small data-preview-label="scope"></small>';

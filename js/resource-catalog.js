@@ -931,6 +931,8 @@ globalThis.GameResourceCatalog = Object.freeze([
   "./pilot-config.js",
   "./pilot-gate.js",
   "./css/sync-menu-layout.css",
+  "./css/settings-panel.css",
+  "./js/settings-panel.js",
   "./js/multiplayer-community.js",
   "./css/multiplayer-community.css",
   "./js/google-account.js",

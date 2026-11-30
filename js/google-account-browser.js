@@ -10,6 +10,11 @@
   if(cfg.googleRollout==='all'||cfg.googleClosedTestBuild===true)return true;
   try{return cfg.googleRollout==='closed-test'&&localStorage.getItem(optInKey)==='yes';}catch{return false;}
  }
+ function canEnroll(){const cfg=globalThis.AVENTURA_PILOT_CONFIG;return cfg?.googleOAuthVerified===true&&cfg.googleRollout==='closed-test';}
+ function enroll(){
+  if(!canEnroll())return false;
+  try{localStorage.setItem(optInKey,'yes');return available();}catch{return false;}
+ }
  const native=()=>globalThis.Capacitor?.isNativePlatform?.()===true;
  const plugin=name=>globalThis.Capacitor.registerPlugin(name);
  async function client(){await AventuraOnline.cargarSupabase();const c=AventuraSupabase.obtenerCliente();if(!c)throw Error('SESSION_UNAVAILABLE');return c;}
@@ -35,6 +40,7 @@
  function cancel(){const r=access().cancel();void returnOriginal({code:'AUTH_CANCELLED'});return r;}
  globalThis.AccountGoogle=Object.freeze({
   available,
+  canEnroll,enroll,
   link:async()=>{try{await ready();return await access().link();}catch(e){await returnOriginal(e);throw e;}},
   login:async options=>{try{await ready();return await access().login(options);}catch(e){await returnOriginal(e);throw e;}},
   handleUrl,

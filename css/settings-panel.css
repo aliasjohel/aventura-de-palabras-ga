@@ -1,0 +1,52 @@
+/* A compact game settings shell with room for touch and landscape screens. */
+#modalConfiguracion {padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));}
+#modalConfiguracion .panel-configuracion {width:min(94vw,720px);max-height:94dvh;padding:clamp(18px,4vw,30px);border-radius:20px;background:radial-gradient(ellipse at top right,#22463e88,transparent 65%),#071b23;}
+#modalConfiguracion h2 {margin:5px 0 18px;text-align:left;font-size:clamp(1.5rem,4vw,2rem);}
+#settingsNavigation {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;border-bottom:1px solid #e8c97044;padding-bottom:14px;margin-bottom:18px;}
+#settingsNavigation button {min-width:0;min-height:46px;padding:10px 4px;font-size:.88rem;white-space:normal;border:1px solid #a8dbd233;background:#ffffff08;color:#c2d9dd;border-radius:10px;box-shadow:none;transform:none;transition:none;}
+#settingsNavigation button[aria-pressed=true] {background:#e8c970;color:#15292b;border-color:#ffe3a0;font-weight:800;}
+#modalConfiguracion button:focus-visible, #modalConfiguracion input:focus-visible, #modalConfiguracion select:focus-visible {outline:3px solid #90f2d0;outline-offset:3px;}
+.settings-section {min-height:230px;text-align:left;}
+.settings-section[hidden] {display:none!important;}
+.settings-section h3 {margin:0 0 12px;font-size:1.15rem;color:#fff0c7;}
+.settings-section p {color:#c2d9dd;font-size:.85rem;line-height:1.5;}
+#settingsAccountActions {display:grid;gap:12px;margin:22px 0;}
+#settingsAccountActions button {width:100%;min-height:50px;margin:0;white-space:normal;background:linear-gradient(#2d8a79,#1a6256);color:#fff;}
+#settingsRecovery {padding:16px;border:1px solid #a8dbd233;border-radius:12px;margin:20px 0;}
+#settingsRecovery summary {cursor:pointer;color:#e6c77c;min-height:28px;}
+#settingsRecovery button {font-size:.85rem;min-height:44px;}
+#settingsAdmin:empty {display:none;}
+#settings-display label {display:block;font-weight:700;margin:18px 0 8px;}
+#settings-display output {display:block;color:#e8c970;text-align:right;}
+#settings-display input, #settings-display select {width:100%;min-height:44px;box-sizing:border-box;accent-color:#71ddbd;}
+#settings-display select {padding:10px;border-radius:8px;background:#102c35;color:#fff;border:1px solid #99c7c555;}
+#modalConfiguracion #btnCerrarConfiguracion {margin:18px 0 8px;min-height:48px;position:sticky;bottom:0;box-shadow:0 0 18px #071b23;}
+#modalConfiguracion .creditos-musicales {font-size:.75rem;}
+#gameBrightness {position:fixed;inset:0;background:#000;pointer-events:none;z-index:2147483647;}
+html[data-effect-quality=reduced] :is(.capa-viento-arena,.capa-vida-desierto,#particulasEclipseVersus,.menu-particulas) {display:none!important;}
+html[data-effect-quality=reduced] :is(.modal-configuracion,.barraJugador,.panel-configuracion) {backdrop-filter:none;-webkit-backdrop-filter:none;}
+#pilotAdmission button:disabled {opacity:.55;cursor:not-allowed;}
+#pilotAdmission #accountProviderAvailability {padding:12px;border:1px solid #e8c97066;border-radius:10px;color:#f1dfaf;}
+#pilotAdmission {background:radial-gradient(ellipse at top right,#22463e88,transparent 65%),#071b23!important;font-size:16px!important;}
+#pilotAdmission h1 {font-size:clamp(1.5rem,5vw,2rem);max-width:520px;width:100%;justify-self:center;color:#fff0c7;margin:0;}
+#pilotAdmission > p {max-width:520px;width:100%;justify-self:center;font-size:.9rem;line-height:1.5;margin:0;}
+#accountEntry button {border:1px solid #a8dbd244;background:#214b4e;color:#f1fbff;box-shadow:none;}
+#accountEntry button:first-of-type {background:linear-gradient(#2d8a79,#1a6256);color:#fff;}
+#accountEntry button:disabled {background:#ffffff0b;color:#afc2c7;}
+#accountEntry p {margin:0;}
+@media(max-width:360px) {#settingsNavigation {grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(min-width:700px) and (orientation:landscape) {
+ #modalConfiguracion .panel-configuracion {width:min(94vw,960px);height:min(640px,94dvh);display:grid;grid-template-columns:150px minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) auto auto;column-gap:24px;align-content:start;}
+ #modalConfiguracion .etiqueta-configuracion, #modalConfiguracion h2 {grid-column:1/-1;}
+ #modalConfiguracion h2 {font-size:1.45rem;margin-bottom:16px;}
+ #settingsNavigation {grid-column:1;grid-row:3;display:flex;flex-direction:column;gap:8px;border-bottom:0;border-right:1px solid #e8c97044;padding:0 16px 0 0;margin:0;align-self:start;}
+ #settingsNavigation button {font-size:.85rem;text-align:left;padding:12px;}
+ .settings-content {grid-column:2;grid-row:3;min-width:0;min-height:0;overflow-y:auto;padding-right:6px;}
+ .settings-section {min-height:200px;}
+ .settings-section h3 {font-size:1rem;}
+ #modalConfiguracion #btnCerrarConfiguracion {grid-column:2;grid-row:4;position:static;margin-top:10px;}
+ #modalConfiguracion .creditos-musicales {grid-column:2;}
+ #settings-sound .audio-settings {padding:12px;margin-top:0;}
+ #settings-sound .audio-settings p {font-size:.8rem;}
+}
+@media(max-height:480px) {#modalConfiguracion .panel-configuracion {max-height:94dvh;padding:16px 22px;}.settings-section {min-height:0;}}

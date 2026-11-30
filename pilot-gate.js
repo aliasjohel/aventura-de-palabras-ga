@@ -26,7 +26,8 @@
  };
  function welcome(){
   const copy=entryCopy[globalThis.I18n?.language]||entryCopy.es;
-  show(entryStatus||copy.intro);node.querySelector('h1').textContent=copy.title;
+  const returning={es:['Tu cuenta de jugador','Vinculá tu jugador para poder recuperarlo o elegí otra cuenta vinculada.'],en:['Your player account','Link your player to recover it, or choose another linked account.'],'pt-BR':['Sua conta de jogador','Vincule seu jogador para recuperá-lo ou escolha outra conta vinculada.']}[globalThis.I18n?.language]||['Tu cuenta de jugador','Vinculá tu jugador para poder recuperarlo o elegí otra cuenta vinculada.'];
+  show(entryStatus||(entryUser?returning[1]:copy.intro));node.querySelector('h1').textContent=entryUser?returning[0]:copy.title;
   node.querySelectorAll(':scope > button').forEach(b=>b.hidden=true);
   const form=document.createElement('form');form.id='accountEntry';
   form.style.cssText='display:grid;grid-template-columns:minmax(0,1fr);gap:12px;width:100%;min-width:0;max-width:520px;justify-self:center';
@@ -36,13 +37,14 @@
   const login=document.createElement('button');login.type='button';login.textContent=copy.login;
   const words=googleWords();
   const guest=document.createElement('button');guest.type='button';guest.textContent=entryUser?words.current:copy.guest;
-  const google=document.createElement('button');google.type='button';google.textContent=entryUser?words.link:words.start;google.disabled=globalThis.AccountGoogle?.available?.()!==true;google.hidden=google.disabled;
+  const google=document.createElement('button');google.type='button';google.textContent=entryUser?words.link:words.start;google.disabled=globalThis.AccountGoogle?.available?.()!==true&&!globalThis.AccountGoogle?.canEnroll?.();google.hidden=false;
   const existing=document.createElement('button');existing.type='button';existing.textContent=words.login;const linked=entryUser?.is_anonymous===false&&entryUser?.identities?.some(i=>i.provider==='google'&&i.user_id===entryUser.id);existing.disabled=google.disabled||!linked;existing.hidden=google.hidden||!entryUser;google.hidden=google.hidden||Boolean(linked);
   const googleError=error=>googleMessage(error?.code);
   const cancelGoogle=document.createElement('button');cancelGoogle.type='button';cancelGoogle.textContent=({'es':'Cancelar ingreso con Google','en':'Cancel Google sign-in','pt-BR':'Cancelar entrada com Google'})[globalThis.I18n?.language]||'Cancelar ingreso con Google';cancelGoogle.hidden=!globalThis.AccountGoogle?.pending?.();
   cancelGoogle.onclick=()=>{if(entryBusy)return;globalThis.AccountGoogle?.cancel();resumeGoogle('AUTH_CANCELLED');};
   async function googleAction(switching){
-   if(entryBusy||globalThis.AccountGoogle?.available?.()!==true)return;
+   if(entryBusy)return;
+   if(globalThis.AccountGoogle?.available?.()!==true&&!globalThis.AccountGoogle?.enroll?.()){entryStatus=googleMessage('GOOGLE_NOT_VERIFIED');welcome();return;}
    if(switching&&!linked){entryStatus=words.linkFirst;welcome();return;}if(switching&&!confirm(words.switch))return;
    entryBusy=true;form.querySelectorAll('button,input').forEach(b=>b.disabled=true);
    try{chooseEntry('google-pending');const result=await (switching?AccountGoogle.login({confirmProfileSwitch:true}):entryUser?AccountGoogle.link():AccountGoogle.login());if(result.status==='already_linked')resumeGoogle('linked');}
@@ -51,6 +53,13 @@
   }
   google.onclick=()=>void googleAction(false);existing.onclick=()=>void googleAction(true);
   const help=document.createElement('p');help.textContent=linked?words.saved:entryUser?words.guestSafe:copy.help;help.style.cssText='font-size:14px;line-height:1.5';
+  const availability=document.createElement('p');availability.id='accountProviderAvailability';availability.style.cssText='font-size:14px;line-height:1.5';
+  const providerCopy={es:{closed:'Google está en prueba cerrada: solo pueden completar el ingreso las cuentas autorizadas para la prueba.',off:'Google todavía no está disponible en esta versión.',email:'Continuar con correo',facebook:'Continuar con Facebook',soon:'Correo y Facebook todavía no están habilitados.'},en:{closed:'Google is in closed testing: only approved test accounts can complete sign-in.',off:'Google is not available in this version yet.',email:'Continue with email',facebook:'Continue with Facebook',soon:'Email and Facebook are not enabled yet.'},'pt-BR':{closed:'Google está em teste fechado: somente contas autorizadas podem concluir a entrada.',off:'Google ainda não está disponível nesta versão.',email:'Continuar com e-mail',facebook:'Continuar com Facebook',soon:'E-mail e Facebook ainda não estão habilitados.'}};
+  const providers=providerCopy[globalThis.I18n?.language]||providerCopy.es;
+  availability.textContent=(cfg.googleRollout==='closed-test'?providers.closed:google.disabled?providers.off:'')+' '+(cfg.emailRegistrationEnabled!==true?providers.soon:'');
+  google.setAttribute('aria-describedby',availability.id);
+  const emailUnavailable=document.createElement('button');emailUnavailable.type='button';emailUnavailable.textContent=providers.email;emailUnavailable.disabled=true;emailUnavailable.setAttribute('aria-describedby',availability.id);
+  const facebook=document.createElement('button');facebook.type='button';facebook.textContent=providers.facebook;facebook.disabled=true;facebook.setAttribute('aria-describedby',availability.id);
   const send=async registering=>{
    if(cfg.emailRegistrationEnabled!==true)return;
    if(entryBusy||!form.reportValidity())return;
@@ -71,9 +80,9 @@
   };
   form.onsubmit=e=>{e.preventDefault();void send(true);};login.onclick=()=>void send(false);
   guest.onclick=()=>{try{if(globalThis.AccountGoogle?.pending?.())AccountGoogle.cancel();chooseEntry('guest');forcedEntry=false;entryStatus='';void check();}catch{entryStatus=copy.failed;welcome();}};
-  for(const e of [email,create,login,google,existing,cancelGoogle,guest])e.style.cssText='box-sizing:border-box;width:100%;min-width:0;white-space:normal;min-height:46px;padding:12px;border-radius:10px;font:inherit;transform:none';
+  for(const e of [email,create,login,google,existing,emailUnavailable,facebook,cancelGoogle,guest])e.style.cssText='box-sizing:border-box;width:100%;min-width:0;white-space:normal;min-height:46px;padding:12px;border-radius:10px;font:inherit;transform:none';
   if(cfg.emailRegistrationEnabled===true)form.append(label,email,create,login);
-  form.append(google,existing,cancelGoogle,guest,help);node.append(form);guest.focus();
+  form.append(google,existing);if(cfg.emailRegistrationEnabled!==true)form.append(emailUnavailable);form.append(facebook,availability,cancelGoogle,guest,help);node.append(form);guest.focus();
  }
  const cacheKey=uid=>general?'syncAdmission:v2:'+cfg.project+':'+uid:'pilotAdmission:v1:'+cfg.uuid;
  const cached=uid=>{try{return localStorage.getItem(cacheKey(uid))==='previously_verified';}catch{return false;}};
@@ -175,7 +184,7 @@
  function start(){
   const button=document.createElement('button');button.type='button';button.id='managePlayerAccount';button.textContent=googleWords().manage;button.onclick=requestEntry;
   globalThis.I18n?.subscribe?.(()=>{button.textContent=googleWords().manage;});
-  (document.querySelector('#modalConfiguracion .panel-configuracion')||document.body).append(button);
+  (document.getElementById('settingsAccountActions')||document.querySelector('#modalConfiguracion .panel-configuracion')||document.body).append(button);
   void check();
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
