@@ -152,5 +152,6 @@
   "sendLike": "👍 Me gusta",
   "likeSent": "👍 Me gusta enviado",
   "likeFailed": "No pudimos confirmar el me gusta. Podés reintentar.",
-  "likesReceived": "👍 Me gusta recibidos: {count}"
+  "likesReceived": "👍 Me gusta recibidos: {count}",
+  "likeToast": "👍 {alias} te dio un Me gusta"
 }

@@ -1,14 +1,13 @@
 {
-  "version": "0.4.21",
+  "version": "0.4.21.1",
   "platform": "pwa",
   "androidVersionCode": 23,
   "changes": [
-    "visible-google-link-for-existing-PWA-guests",
-    "explicit-closed-test-enrollment",
-    "categorized-compact-settings",
-    "game-brightness-and-reduced-effects",
-    "development-outfits-hidden-from-ordinary-settings",
-    "facebook-email-not-yet-enabled"
+    "fantasy-secret-word-preparation",
+    "character-anchored-sticker-control",
+    "six-original-procedural-sticker-effects",
+    "confirmed-live-duel-like-notice",
+    "es-en-pt-BR-duel-polish"
   ],
   "databaseMigrations": 0
 }

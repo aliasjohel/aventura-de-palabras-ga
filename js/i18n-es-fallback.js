@@ -331,6 +331,7 @@ globalThis.I18nSpanishUI=Object.freeze({
   "profile.sendLike": "👍 Me gusta",
   "profile.likeSent": "👍 Me gusta enviado",
   "profile.likeFailed": "No pudimos confirmar el me gusta. Podés reintentar.",
+  "profile.likeToast": "👍 {alias} te dio un Me gusta",
   "profile.likesReceived": "👍 Me gusta recibidos: {count}",
   "shop.bazaar": "EL BAZAR DE LOS REINOS",
   "shop.title": "Tienda",

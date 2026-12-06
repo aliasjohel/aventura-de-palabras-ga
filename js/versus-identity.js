@@ -6,6 +6,8 @@
   const panel = el("panelMensajesVersus");
   const abrir = el("abrirMensajesVersus");
   const estado = el("estadoMensajesVersus");
+  // Keep the existing control and events; only change its visual anchor.
+  el("marcoVersus")?.querySelector(".versus-arena")?.append(control);
   let contexto = null;
   let salaId = null;
   let partidaId = null;
@@ -38,6 +40,8 @@
     GameUI.text(alias, propio ? GameUI.key('multiplayer.stickers.you') : jugador.alias);
     globo.replaceChildren(alias, VersusStickers.create(id));
     globo.hidden = false;
+    const at=Date.parse(jugador.mensajeEn)||0;
+    if(Date.now()-at>=0&&Date.now()-at<10000)globalThis.VersusExpressionAudio?.playSticker(id,{eventId:`sticker:${partidaId}:${jugador.id}:${at}`,muted:!propio&&silenciado});
     temporizadores.set(lado, setTimeout(() => { globo.hidden = true; globo.replaceChildren(); temporizadores.delete(lado); }, 4000));
   }
   function actualizarBotones() {
@@ -101,7 +105,7 @@
     silenciado = !silenciado;
     if(globalThis.AccountRuntimeV3?.installed)void AccountRuntimeV3.preferences({messagesMuted:silenciado}).catch(()=>{});
     try { localStorage.setItem("aventuraMensajesSilenciados", String(silenciado)); } catch (_) { /* Still mute for this session. */ }
-    if (silenciado) el("mensajeDueloRival").hidden = true;
+    if (silenciado) { el("mensajeDueloRival").hidden = true;globalThis.VersusExpressionAudio?.stop("sticker"); }
     actualizarSilencio();
   });
   function actualizar({ sala, usuarioId, enviar, activo, matchId }) {
@@ -147,5 +151,5 @@
     actualizarBotones();
   }
   actualizarSilencio();
-  globalThis.VersusIdentity = Object.freeze({ actualizar,setAccountMuted:value=>{silenciado=value===true;actualizarSilencio();if(silenciado)el('mensajeDueloRival').hidden=true;} });
+  globalThis.VersusIdentity = Object.freeze({ actualizar,isMuted:()=>silenciado,setAccountMuted:value=>{silenciado=value===true;actualizarSilencio();if(silenciado){el('mensajeDueloRival').hidden=true;globalThis.VersusExpressionAudio?.stop('sticker');}} });
 })();

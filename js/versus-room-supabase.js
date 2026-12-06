@@ -571,6 +571,8 @@
               if (!vigente() || canalTrajes !== canal || payload?.player === usuarioId) return;
               if (!salaActual.jugadores.some(player => player.id === payload?.player)) return;
               void cargarTrajesSala().catch(() => {});
+            }).on('broadcast', {event:'match-like'}, () => {
+              if(vigente()&&canalTrajes===canal)raiz.dispatchEvent?.(new CustomEvent('versus-like-hint',{detail:{owner:identidad}}));
             }).on('broadcast', {event:'outfit-request'}, () => {
               if (vigente() && canalTrajes === canal) enviarTrajes();
             }).subscribe(status => {
@@ -924,6 +926,7 @@
     async function meGustaPartida(matchId, send = false) {
       const { data, error } = await cliente.rpc('versus_match_like', {p_match: matchId, p_send: send});
       if (error) throw error;
+      if(send&&data?.sent===true&&data.userId===usuarioId&&data.matchId===matchId&&canalTrajes)void canalTrajes.send({type:'broadcast',event:'match-like',payload:{}}).catch(()=>{});
       return data;
     }
 

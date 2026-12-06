@@ -936,7 +936,11 @@ globalThis.GameResourceCatalog = Object.freeze([
   "./js/multiplayer-community.js",
   "./css/multiplayer-community.css",
   "./js/google-account.js",
-  "./js/google-account-browser.js"
+  "./js/google-account-browser.js",
+  "./css/versus-polish.css",
+  "./css/duel-like-notice.css",
+  "./js/versus-expression-audio.js",
+  "./js/duel-like-notice.js"
 ]);
 globalThis.GameResourceSizes = Object.freeze({
   "./assets/images/perfil/marco-tower_conquistador-v1.webp": 57114,
@@ -1080,7 +1084,7 @@ globalThis.GameResourceSizes = Object.freeze({
   "./assets/images/ui/multiplayer-ranked-card-v1.webp": 64898,
   "./assets/sounds/lobby-multiplayer-epic-march-v1.mp3": 611152,
   "./assets/sounds/lobby-adventure-old-tower-inn-v1.mp3": 700386,
-  "./assets/licenses/lobby-music.txt": 1356,
+  "./assets/licenses/lobby-music.txt": 1383,
   "./assets/images/ui/menu-button-modes-v1.webp": 51694,
   "./assets/images/ui/menu-button-ranking-v1.webp": 53094,
   "./assets/images/ui/menu-button-shop-v1.webp": 60356,
@@ -1121,7 +1125,7 @@ globalThis.GameResourceSizes = Object.freeze({
   "./assets/images/perfil/marco-leyenda-v1.webp": 48358,
   "./assets/images/perfil/miniaturas/marco-leyenda-v1.webp": 6692,
   "./assets/images/perfil/miniaturas/t-shadow-base.webp": 3470,
-  "./assets/licenses/character-music.txt": 2106,
+  "./assets/licenses/character-music.txt": 2163,
   "./assets/sounds/character-aren.mp3": 975838,
   "./assets/sounds/character-zafir.mp3": 1105666,
   "./assets/sounds/character-guardiana.mp3": 1008015,
@@ -1364,8 +1368,8 @@ globalThis.GameResourceSizes = Object.freeze({
   "./assets/sounds/victoria-mundo5.mp3": 4190458,
   "./assets/sounds/azrak-es-vencido.mp3": 5883648,
   "./assets/images/personajes/explorador-brazo-arena-v1.png": 1387804,
-  "./assets/licenses/world-music.txt": 1358,
-  "./assets/licenses/defeat-sound.txt": 312,
+  "./assets/licenses/world-music.txt": 1390,
+  "./assets/licenses/defeat-sound.txt": 317,
   "./assets/sounds/defeat-crystal-chime.wav": 101474,
   "./assets/sounds/world-forest-sunset-plains.mp3": 4616517,
   "./assets/sounds/world-desert-meditation.mp3": 1736900,

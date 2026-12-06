@@ -1,0 +1,35 @@
+/* Fantasy presentation only; existing form, timing and validation remain authoritative. */
+#pantallaPreparacionVersus .preparacion-versus-marco{position:relative;isolation:isolate;border:1px solid #d7b566;border-radius:24px;background:radial-gradient(ellipse at 8% 0%,#327d8238,transparent 48%),radial-gradient(ellipse at 98% 100%,#87539430,transparent 42%),linear-gradient(145deg,#0d2632f5,#10182af7 62%,#1a2030fa);box-shadow:inset 0 0 0 4px #07131e,inset 0 0 0 5px #bd98573d,0 16px 42px #0008,0 0 22px #6bc6d21c;padding:clamp(16px,3vw,30px)}
+#pantallaPreparacionVersus .preparacion-versus-marco::before{content:"✦";position:absolute;z-index:-1;top:14px;right:22px;color:#ffe2a1;font-size:30px;opacity:.65;text-shadow:0 0 16px #9fe8ed;animation:preparationSpark 6s ease-in-out infinite;pointer-events:none}
+#pantallaPreparacionVersus .preparacion-versus-cabecera{border-bottom:1px solid #d9b97645;padding-bottom:16px;margin-bottom:16px}
+#pantallaPreparacionVersus .preparacion-versus-cabecera>p:first-child{color:#e8c982;letter-spacing:.19em;font-weight:700;font-size:.72rem}
+#pantallaPreparacionVersus h2{color:#fff0c4;text-shadow:0 2px 8px #0009;font-size:clamp(1.4rem,3.8vw,2.1rem)}
+#pantallaPreparacionVersus .palabras-secretas-versus{border:0;min-width:0;padding:0}
+#pantallaPreparacionVersus .palabras-secretas-versus legend{color:#ecd7a4;padding:0 0 10px;font-weight:600}
+#pantallaPreparacionVersus .campo-palabra-secreta{position:relative;border:1px solid #70999b55;border-radius:13px;padding:8px 10px;background:linear-gradient(110deg,#162d3b,#0a1b2c);box-shadow:inset 0 1px #d5e8da0d;transition:border-color .15s,background-color .15s}
+#pantallaPreparacionVersus .campo-palabra-secreta:focus-within{border-color:#a2e2e5;box-shadow:0 0 0 2px #69d1e31a}
+#pantallaPreparacionVersus .campo-palabra-secreta>b{color:#edcf89;text-shadow:0 0 10px #ddba5f33;font-family:Georgia,serif}
+#pantallaPreparacionVersus .input-palabra-versus{min-width:0;border:1px solid #87bdc046;border-radius:8px;background:#061623b8;color:#fff1ce;box-shadow:inset 0 2px 8px #0003;min-height:42px;letter-spacing:.07em}
+#pantallaPreparacionVersus .input-palabra-versus::placeholder{color:#a9b7c4;letter-spacing:0;font-size:.85em}
+#pantallaPreparacionVersus .input-palabra-versus:focus-visible{outline:2px solid #a2e6ef;outline-offset:1px}
+#pantallaPreparacionVersus .btn-fijar-palabra-versus{min-width:42px;min-height:42px;border:1px solid #c6a66b88;border-radius:10px;background:linear-gradient(#263a49,#162635);box-shadow:inset 0 1px #f0d49b25;color:#ffe4a8;transition:transform .15s,background-color .15s}
+#pantallaPreparacionVersus .btn-fijar-palabra-versus[aria-pressed=true]{border-color:#ffe09a;background:linear-gradient(#6b5930,#463b24);box-shadow:0 0 10px #f2c65d25,inset 0 1px #fff4c84d}
+#pantallaPreparacionVersus .btn-fijar-palabra-versus:active{transform:scale(.95)}
+#pantallaPreparacionVersus .contador-palabra-versus{color:#b5d3d5;font-size:.68rem}
+#pantallaPreparacionVersus .error-palabra-versus{color:#ffc3b6;line-height:1.25}
+#pantallaPreparacionVersus .reglas-preparacion-versus{border:1px solid #cbb2784d;border-radius:16px;background:linear-gradient(155deg,#1d3445b5,#101d2cb5);box-shadow:inset 0 0 0 3px #0b1a273d}
+#pantallaPreparacionVersus .tiempo-preparacion-versus{border:1px solid #e1c37b66;border-radius:12px;background:#071b29b5;color:#f1dfb4}
+#pantallaPreparacionVersus .tiempo-preparacion-versus strong{color:#fff1b7;text-shadow:0 0 12px #edcc6730}
+#pantallaPreparacionVersus .btn-palabras-aleatorias-versus{border:1px solid #75c5cd88;border-radius:12px;background:linear-gradient(135deg,#1f4656,#163344);color:#d9f9f7;min-height:44px}
+#pantallaPreparacionVersus #btnConfirmarPalabrasVersus{border-radius:14px;min-height:48px;border:1px solid #897b5e;background:#29333b;color:#d1d0c6}
+#pantallaPreparacionVersus #btnConfirmarPalabrasVersus:enabled{background:linear-gradient(120deg,#f0ce79,#b98739);border-color:#ffe9a7;color:#202635;font-weight:800;box-shadow:inset 0 1px #fff4cf,0 4px 16px #e7bd5640;animation:preparationReady 3s ease-in-out infinite}
+#pantallaPreparacionVersus #btnConfirmarPalabrasVersus:enabled:focus-visible{outline:3px solid #b4f4fb;outline-offset:3px}
+/* Anchor quick expressions beside the player's character, below all identity/timer text. */
+#marcoVersus .versus-arena #chatRapidoVersus{position:absolute;left:clamp(8px,3%,28px);bottom:clamp(8px,6%,24px);z-index:27;max-width:44%;pointer-events:auto}
+#chatRapidoVersus #abrirMensajesVersus{min-height:40px;border-radius:18px;border-color:#e3c78b;background:linear-gradient(145deg,#173943ed,#122232f5);box-shadow:inset 0 1px #fff0b52c,0 3px 10px #0006;color:#fff0c7;font-size:11px;padding:7px 11px}
+#chatRapidoVersus #abrirMensajesVersus[aria-expanded=true]{border-color:#a7edf0;color:#c7fcff}
+@keyframes preparationSpark{50%{opacity:.3;transform:translateY(-3px)}}
+@keyframes preparationReady{50%{box-shadow:inset 0 1px #fff4cf,0 4px 20px #e7bd5660}}
+html[data-effect-quality=reduced] #pantallaPreparacionVersus .preparacion-versus-marco::before,html[data-effect-quality=reduced] #pantallaPreparacionVersus #btnConfirmarPalabrasVersus{animation:none}
+@media(prefers-reduced-motion:reduce){#pantallaPreparacionVersus .preparacion-versus-marco::before,#pantallaPreparacionVersus #btnConfirmarPalabrasVersus{animation:none}#pantallaPreparacionVersus .campo-palabra-secreta,#pantallaPreparacionVersus .btn-fijar-palabra-versus{transition:none}}
+@media(max-height:450px){#pantallaPreparacionVersus .preparacion-versus-marco{padding:14px 18px}#pantallaPreparacionVersus .preparacion-versus-cabecera{padding-bottom:8px;margin-bottom:8px}#marcoVersus .versus-arena #chatRapidoVersus{left:8px;bottom:5px}#chatRapidoVersus #abrirMensajesVersus{min-height:36px;padding:5px 10px}}

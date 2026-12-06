@@ -152,5 +152,6 @@
   "sendLike": "👍 Curtir",
   "likeSent": "👍 Curtida enviada",
   "likeFailed": "Não foi possível confirmar a curtida. Tente novamente.",
-  "likesReceived": "👍 Curtidas recebidas: {count}"
+  "likesReceived": "👍 Curtidas recebidas: {count}",
+  "likeToast": "👍 {alias} enviou uma curtida"
 }

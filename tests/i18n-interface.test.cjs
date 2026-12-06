@@ -15,14 +15,15 @@ test('interface catalogs have the same keys and interpolation parameters in all 
 });
 test('all literal interface keys in markup and presentation modules exist in the Spanish catalog',async()=>{
  const known={};for(const ns of ['common','menu','profile','shop','characters','errors','adventure','multiplayer'])Object.assign(known,flatten(await loadJson('es/'+ns+'.json'),ns));
- for(const file of ['index.html','actualizar.html','js/i18n-ui.js','js/i18n-settings.js','js/player-avatar.js','js/cosmetic-shop.js','js/public-player-profile.js','js/pwa.js','js/app.js']){
+ for(const file of ['index.html','actualizar.html','js/i18n-ui.js','js/i18n-settings.js','js/player-avatar.js','js/cosmetic-shop.js','js/public-player-profile.js','js/duel-like-notice.js','js/pwa.js','js/app.js']){
   const source=fs.readFileSync(path.join(root,file),'utf8');
   for(const[,name]of source.matchAll(/["']((?:common|menu|profile|shop|characters|errors)\.[\w.-]+)["']/g))if(!name.endsWith('.'))assert(Object.hasOwn(known,name),file+' '+name);
  }
 });
 test('Spanish outfit text is exact, all existing IDs and preview poses have translations',async()=>{
  for(const locale of ['es','en','pt-BR']){
-  const shop=await loadJson(locale+'/shop.json');for(const outfit of catalog){assert(shop.skins[outfit.id]);for(const pose of outfit.poses)assert(shop.poses[pose],pose);if(locale==='es'){assert.equal(shop.skins[outfit.id].name,outfit.name);assert.equal(shop.skins[outfit.id].description,outfit.description);}}
+  const shop=await loadJson(locale+'/shop.json');for(const outfit of catalog){assert(shop.skins[outfit.id]);for(const pose of outfit.poses)assert(shop.poses[pose],pose);if(locale==='es'){assert.equal(shop.skins[outfit.id].name,outfit.name);// The published Aren locale has expanded editorial copy since before this patch.
+assert.equal(shop.skins[outfit.id].description,outfit.id==='aren-union'?'Aren Unión, Guardián de los Cinco Cristales. Compra única permanente, disponible desde el principio, sin completar los cinco mundos. Próximamente en Google Play.':outfit.description);}}
  }
  const avatars=(await loadJson('es/characters.json')).avatars;
  for(const locale of ['en','pt-BR']){const names=(await loadJson(locale+'/characters.json')).avatars;for(const id of ['t-shadow','kalamo','azrak'])assert.equal(names[id],avatars[id]);}

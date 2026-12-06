@@ -13,7 +13,7 @@
  const alias=p=>root.VersusRoom?.aliasVisible(p.alias)||'Aventurero';
  const integer=n=>Number.isSafeInteger(n)&&n>=0;
  let result=null,resultGeneration=0,inbox=null,community=null,generation=0,polling=false,lastPoll=0,lastOwner=null;
- function clearResult(){resultGeneration++;result=null;el('duelPodium').hidden=true;el('duelPodium').replaceChildren();el('resultadoRondaVersus').classList.remove('has-duel-podium');el('pantallaVersus').classList.remove('showing-duel-result');}
+ function clearResult(){root.DuelLikeNotice?.stop();resultGeneration++;result=null;el('duelPodium').hidden=true;el('duelPodium').replaceChildren();el('resultadoRondaVersus').classList.remove('has-duel-podium');el('pantallaVersus').classList.remove('showing-duel-result');}
  function renderResult(){
   const c=result;if(!c||!c.valid()||c.user!==c.adapter.obtenerUsuarioId())return;
   const target=el('duelPodium');target.hidden=false;target.replaceChildren();el('pantallaVersus').classList.add('showing-duel-result');
@@ -42,7 +42,7 @@
    const r=await c.adapter.comunidad('result',{matchId:c.matchId});
    if(result!==c||c.generation!==resultGeneration||!c.valid()||c.user!==c.adapter.obtenerUsuarioId())return;
    if(r?.confirmed!==true||r.matchId!==c.matchId||r.userId!==c.user||r.players?.length!==2||r.players[0].id!==c.user||r.players[1].id===c.user||r.players.some(p=>!p.id||typeof p.win!=='boolean'||typeof p.draw!=='boolean'||!integer(p.coins)||!integer(p.xp)||p.points!==null&&!Number.isSafeInteger(p.points)||r.seriesId&&!integer(p.seriesWins)))throw Error('Unconfirmed duel');
-   c.receipt=r;c.state='ready';renderResult();
+   c.receipt=r;c.state='ready';renderResult();root.DuelLikeNotice?.start({matchId:c.matchId,adapter:c.adapter,user:c.user,opponentId:r.players[1].id,valid:()=>result===c&&c.valid()&&c.generation===resultGeneration});
   }catch{if(result===c&&c.valid()){c.state='failed';renderResult();}}
  }
  async function show(matchId,adapter,valid){clearResult();const c=result={matchId,adapter,valid,user:adapter.obtenerUsuarioId(),generation:resultGeneration,state:'loading'};await fetchResult(c);}

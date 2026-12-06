@@ -1,5 +1,5 @@
 const CACHE_PREFIX = "aventura-palabras-runtime-";
-const CACHE_NAME = `${CACHE_PREFIX}v0421-pwa-settings-account-access`;
+const CACHE_NAME = `${CACHE_PREFIX}v0421-1-duel-polish-20261206`;
 const LEGACY_CACHE_NAMES = new Set([
   `${CACHE_PREFIX}v227`,
   `${CACHE_PREFIX}v226`,
@@ -1077,6 +1077,7 @@ RESOURCE_ASSETS.push("./css/sync-menu-layout.css");
 RESOURCE_ASSETS.push("./css/settings-panel.css", "./js/settings-panel.js");
 RESOURCE_ASSETS.push("./js/multiplayer-community.js","./css/multiplayer-community.css");
 RESOURCE_ASSETS.push("./js/google-account.js","./js/google-account-browser.js");
+RESOURCE_ASSETS.push("./css/versus-polish.css", "./css/duel-like-notice.css", "./js/versus-expression-audio.js", "./js/duel-like-notice.js");
 const CORE_ASSETS = RESOURCE_ASSETS.filter(path =>
   !/\.(?:png|webp|jpe?g|mp3|wav|ogg|mp4)$/i.test(path)
   || /assets\/images\/(?:intro\/(?:libro-intro-sin-cristal|cristal-icono)\.png|fondos\/menu-inicio-aventura\.png|ui\/menu-(?:logo-fantasia-v2|button-(?:adventure|modes|ranking|shop|settings)-v1)\.webp)/.test(path)
@@ -1243,7 +1244,7 @@ const ASSET_REVISIONS = {
   "./assets/images/ui/menu-button-ranking-v1.webp": "sha256-ab9244074004847b638ea796b9e7792176bdb9ee530b1679a1562047b01a83ab",
   "./assets/images/ui/menu-button-shop-v1.webp": "sha256-6e828e1a47cf7a4c97b635b00e4010d014f5ee5161668cd4bd35c2e19c55a1de",
   "./assets/images/ui/menu-button-settings-v1.webp": "sha256-a7dd3fd0d0105ae2032dde8f81ef3c5586b4f4648f93aa01dc7ae1c8aaa64c4f",
-  "./js/resource-catalog.js": "sha256-45ec75b6e0e388c77ca76dace0d51d419368d37ba5813e5a17ac532399ba2c3d",
+  "./js/resource-catalog.js": "sha256-4b44a723508166ac5b08d8b2d2351e4950f7a25adbe83f961c6a80be1df928c3",
   "./js/resource-loader.js": "sha256-3744bdbef4d99fd7fe1a1fe993038ac38b0e1d2954ea3abffac0ba1bd422daa3",
   "./js/costume-resources.js": "sha256-834232327198732ea8aaabf243e0fdc8a4900fa5d3075e551c8d95f1e82d700c",
   "./assets/images/perfil/miniaturas/azrak-base.webp": "sha256-226b633fadf0e7280ee7e712339a452c5699a603ead56f759ae5cbf1fbe30f01",
@@ -1302,7 +1303,7 @@ const ASSET_REVISIONS = {
   "./js/word-banks-forest.js": "sha256-1f50cd3a347769733f601c529f3902f9851ba61c9013d9e13198530d49bc275b",
   "./js/word-banks-es.js": "sha256-2747407626268b62dcfbee2a7c8984c8d6da7ac7803652294b418e344099c84f",
   "./js/i18n-settings.js": "sha256-87266c5c9bbd97e9009e2d1f2fa707fd1f3249ca1d91fd1ba800ed0d1c7fe171",
-  "./js/i18n-es-fallback.js": "sha256-e5704cd5c32c93495e47e59baa634f8d871f1c5d47e1e2d2417dc99337091712",
+  "./js/i18n-es-fallback.js": "sha256-9d9657c5dabb77b59f15a9f2e7836db1c48427bea99cc79e4a00d1cb939d8442",
   "./js/i18n-ui.js": "sha256-177f68a93d64a93ba7201874b2020998b99a9644824025d201bb70fb0f735831",
   "./js/narrative-i18n.js": "sha256-e1930c0260e5a07b9ea429390a53b35cd03f785ad11ddbd95b5957d13c90c8b0",
   "./js/i18n-combat.js": "sha256-fdc7a05af378d2f19cd1ed2aa597cf90bb77f73857315f572ce962257187a9c6",
@@ -1310,7 +1311,7 @@ const ASSET_REVISIONS = {
   "./css/i18n-settings.css": "sha256-a0a8506694f704e68adc268acca9910aeccd8d665426982ba0687d7b4a874b10",
   "./locales/en/common.json": "sha256-c7024d426105031e261033f59033124cf6c2446c49ed9370f80f3800431bfab8",
   "./locales/en/menu.json": "sha256-f709c527f2d6a4f2cafc03b84bb4e92d438437b1a778cb866201d398ee4e3254",
-  "./locales/en/profile.json": "sha256-b1258d887a39e99bb95b57c36d07dc5c1e20034bdcd01f584c81797e981446ca",
+  "./locales/en/profile.json": "sha256-7b57cd25ed3e8469e81803b5f1750bb69ff50a49792c9dfa8a8d0f7d6980edfe",
   "./locales/en/shop.json": "sha256-f2560f106cd77116bf9a8a6359f7bf4f1a2ccce902402d488a066051b3bac8ed",
   "./locales/en/characters.json": "sha256-2bc16ca38afc9da61326d17d5f49928ba7636ee537d42b41f36b14836f553a6f",
   "./locales/en/adventure.json": "sha256-435b52be82a7690e3b3cc4de6cf8534d46497b4b3380c9b22bff2c8968a86e93",
@@ -1321,7 +1322,7 @@ const ASSET_REVISIONS = {
   "./locales/en/errors.json": "sha256-744e76d062510ddec8e8baaa6067fb53411bded22bfb42e29aa1a45398c4e5de",
   "./locales/pt-BR/common.json": "sha256-38322f723857a1d59a29f2eb8bb48f8b3d5132e9a028b81075dbc21a62c9c613",
   "./locales/pt-BR/menu.json": "sha256-ce0566ad7a8dbe31a65472e7f83c93b1c17e795e914733e3b448623d768ca296",
-  "./locales/pt-BR/profile.json": "sha256-2b8f65539dabc8d5dd3797ec54f26d18136bcae610eda1aede987f5f6669fb5d",
+  "./locales/pt-BR/profile.json": "sha256-353cd9ffa615188755905ce3b8226acd52ca49ee438017573306932be2bdbc32",
   "./locales/pt-BR/shop.json": "sha256-9042d2944b2f219cb760dd2c49417c8797a3d762b47a49bed81cabbfd49b9c02",
   "./locales/pt-BR/characters.json": "sha256-cb0dbf17f22cc229fd9b06076780fc06174fa909db79a33a2f35e933e250d2f4",
   "./locales/pt-BR/adventure.json": "sha256-4af9a744c922f780d716e4c8e6a646d0e5985e170b1accd177301d11fe1c1162",
@@ -1334,7 +1335,7 @@ const ASSET_REVISIONS = {
   "./locales/languages.json": "sha256-ac43785e98f0be3a6151d6277d4d6d29322ea80e1741fc3088d60aa368c1cb61",
   "./locales/es/common.json": "sha256-cb97ca529b7178aae55a110077a245b1f7bec4c2c8d5442286e4a62336b056e6",
   "./locales/es/menu.json": "sha256-ff76bed4b668ee5c5ff4a83cf4dde176f064b0cf1bc2e7be5a033130c79c857f",
-  "./locales/es/profile.json": "sha256-2c45fa41ffe247b9c5a9baa841f0ae9fa56b78564725090be8cf895d5b3f60a2",
+  "./locales/es/profile.json": "sha256-5049e0ac4cdec531ee8a9b5bc99ec614d0641918caa9f54f95ea90198b650d09",
   "./locales/es/shop.json": "sha256-9e6e388612da50cc77cc04b7e3c37bcf7db823fda8a35fbe8d1b224120bfaf75",
   "./locales/es/characters.json": "sha256-a26fcb8ec4e0722a17fdfd7e9bd65e3f0787fb6235931f2727acc2d18b4ca486",
   "./locales/es/adventure.json": "sha256-ac99f5f0e8daab99bbf220fada4fde1db867c5d91c1dacef4947ccbc66116ce3",
@@ -1531,7 +1532,7 @@ const ASSET_REVISIONS = {
   "./assets/images/perfil/marco-arcano-v1.png": "sha256-d564d1035e92ebde8bf106d080b5fee6fb74aa7007a1ad631af142e7d28ab92a",
   "./assets/images/perfil/marco-real-v1.png": "sha256-779730399f0a11b044c321dc015c91941abd4e47b03dc9174b1300ed4867eef5",
   "./css/versus-identity.css": "sha256-c86a26e7f7a7cb2ee945d6c994dbf35bf6f7762acc5056ebc4a1a477963c9944",
-  "./js/versus-identity.js": "sha256-d0d547e7e1112440e8df98fc1d41fc8d4a1afcf925a9dfeb9700f17bbbaa3f83",
+  "./js/versus-identity.js": "sha256-a21202ce8ec68ba4e8d67ec48a9852e13ea844f3a34468853f2ca2f563babc36",
   "./js/versus-stickers.js": "sha256-533ee01cf73e36d3d49dc9f07c3af74d4de34f0032e817afd61557e01d314bc1",
   "./assets/images/stickers/zafir-aplauso-v1.png": "sha256-84d71ee8b12a834eafba1bd9b7b0835e78ea45dd4f85c5f38fb756fb691c06b1",
   "./assets/images/stickers/nimbus-lengua-v1.png": "sha256-120086b23b0c1d0d73a52adeb79d6d549e68775020e77f7d334373f36e6ec057",
@@ -1555,8 +1556,8 @@ const ASSET_REVISIONS = {
   "./js/public-player-profile.js": "sha256-7d5baa433d26631235dbe3fff4a3d4a01b79935b6a02b7350eb3e371233fdaf9",
   "./js/match-likes.js": "sha256-a96befb24dac2e802f4e9318221e02488ef938400d8eead0b7278f8b160744d5",
   "./js/menu-wallet.js": "sha256-b6dfeea9d16dd67d4181b8c768c0b990a38332659d21bf17515aae2105745f9c",
-  "./": "sha256-9edbc30048c961a861952df1ca6b5edbe12ecc871f888b220342bb06a7c7dc12",
-  "./index.html": "sha256-9edbc30048c961a861952df1ca6b5edbe12ecc871f888b220342bb06a7c7dc12",
+  "./": "sha256-82a4aa841a687be95a2d432b30ebb10e86ec274e416908a12182d81051e29a2f",
+  "./index.html": "sha256-82a4aa841a687be95a2d432b30ebb10e86ec274e416908a12182d81051e29a2f",
   "./manifest.json": "sha256-ae9d76f88e38f99edcc93e0ac012b0340c8443f8fbdb71cbc36990f02688d758",
   "./css/styles.css": "sha256-6bd3dc71fef7f79f1240f5f6d7e506ea75e403d3736c63c63a6e1edd3915b82d",
   "./css/azrak-world.css": "sha256-97ad7046dc7eafa9e8caaee3e00b1cb27e6b6314b99642d49e6ffda4fa8fcfe2",
@@ -1652,7 +1653,7 @@ const ASSET_REVISIONS = {
   "./js/versus-engine.js": "sha256-544297ccc805d3448fd1563053f6ebaba45483eef69e2d65ce045eb78282a9b4",
   "./js/arcade-rules.js": "sha256-688fe36bc763fe065665dfd305b6ea99efaf9aea2667a863f61b5cc257e521f6",
   "./js/versus-room.js": "sha256-bcd7d15b293d34bd9b73cae19909b52492c7defbd8629952d99b3b004b56be0f",
-  "./js/versus-room-supabase.js": "sha256-43ab3deed560adafe45aa7708590a7928cd17bbb37bbc843184ec1a2b1263b51",
+  "./js/versus-room-supabase.js": "sha256-d891eb642f57e9fe1899b798b12cd673bf00e284a37eedfa790298844030607b",
   "./js/puzzle-lessons.js": "sha256-c3269cb6042e311b9768722585ca236fc2696bc3918bd5cd80675ac0bf7dbaf5",
   "./js/lessons-i18n.js": "sha256-1bb946ab742bf6ef2f929751ba8c9f953446148148f81917c980d399cce33904",
   "./js/multiplayer-i18n.js": "sha256-b4bbf6b3e88b3146b4165702492d4d2104557d3930cd4ee1f9610a170fc6d169",
@@ -2018,10 +2019,14 @@ const ASSET_REVISIONS = {
   "./css/sync-menu-layout.css": "sha256-8b5639da9724641e2d006400a0c2c3850cbfd9c643e09b4f9f92332f622c765f",
   "./css/settings-panel.css": "sha256-8b4be3df44e5c760dc98b0990767e7d514b29ffbbdbf3d25f808a1b828b970c0",
   "./js/settings-panel.js": "sha256-77779d15596e514c442528dc99686fba9c12d302d589f7d0503385333e086fbe",
-  "./js/multiplayer-community.js": "sha256-9bd8adbf9d6393620225939d0594c15e50ba8046fe7788e6a20c983ee0ddae67",
+  "./js/multiplayer-community.js": "sha256-81b831fad57639177fd7293bd94531030ff317743dfa2fcbb4c90a54191458dc",
   "./css/multiplayer-community.css": "sha256-41c1b6291fb8ce6f399eba32ecc8462e504ff5883eac7039daf19bfdf03d9b38",
   "./js/google-account.js": "sha256-80577937a3fe99d8e9a6de4a7748783b4f9725d3c598bfb9da221725d60ab884",
-  "./js/google-account-browser.js": "sha256-f9b65412355bba96d63038760fbc0d7f534bda9e24379cf2e4636891ab26de80"
+  "./js/google-account-browser.js": "sha256-f9b65412355bba96d63038760fbc0d7f534bda9e24379cf2e4636891ab26de80",
+  "./css/versus-polish.css": "sha256-df8cc7db248cb1ce113ff364ccfd1f7e84a5cbece5f35a41d6b4f5f9c11d00c5",
+  "./css/duel-like-notice.css": "sha256-e587c4e8554eafa7e164281dead278cbc0cbcb49ec69a488e4a2905c3e74c2c1",
+  "./js/versus-expression-audio.js": "sha256-07d0892420c1af1d87c27f408501716cab01577dae1cb9b160fed1779ea43b7b",
+  "./js/duel-like-notice.js": "sha256-5316e81d6b1ae6252ea8f947b85fefffb0e4e1d69a56acace5e7f81f38497183"
 };
 const LEGACY_RESOURCE_REVISIONS = {
   "./js/word-banks-es.js": "aventura-palabras-runtime-v347",
