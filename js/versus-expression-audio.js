@@ -1,12 +1,19 @@
-/* Original procedural effects: no samples, downloads or third-party sound licenses. */
+/* Short CC0 clap/laugh recordings plus original procedural effects. See assets/licenses/sticker-sounds.json. */
 (() => {
  'use strict';
  const root=globalThis,seen=new Map(),voices=new Set();let context=null,last=0;
+ const samples=Object.freeze({buena:'assets/sounds/stickers/zafir-clap-cc0-v1.wav',facil:'assets/sounds/stickers/aren-laugh-cc0-v1.wav'}),buffers=new Map(),loading=new Map();
+ function loadSamples(){
+  if(!context)return;
+  for(const [code,url]of Object.entries(samples))if(!buffers.has(code)&&!loading.has(code)){
+   const request=fetch(url).then(response=>{if(!response.ok)throw Error('Sticker audio unavailable');return response.arrayBuffer();}).then(bytes=>context.decodeAudioData(bytes)).then(buffer=>buffers.set(code,buffer)).catch(()=>{}).finally(()=>loading.delete(code));loading.set(code,request);
+  }
+ }
  const allowed=new Set(['buena','alcanzo','facil','preparate','revancha','suerte']);
  const available=()=>!document.hidden&&root.GameAudio?.get('effects')>0&&(!root.AVENTURA_PILOT_CONFIG||!!root.AVENTURA_SYNC_ADMISSION?.owner);
  function unlock(event){
   if(!event.isTrusted||!available())return;
-  try{if(!context){const Constructor=root.AudioContext||root.webkitAudioContext;if(!Constructor)return;context=new Constructor();}if(context.state==='suspended')void context.resume().catch(()=>{});}catch{}
+  try{if(!context){const Constructor=root.AudioContext||root.webkitAudioContext;if(!Constructor)return;context=new Constructor();}if(context.state==='suspended')void context.resume().catch(()=>{});loadSamples();}catch{}
  }
  document.addEventListener('pointerdown',unlock,{capture:true,passive:true});document.addEventListener('keydown',unlock,{capture:true});
  function stop(kind){for(const item of [...voices])if(!kind||item.kind===kind){try{item.osc.stop();}catch{}voices.delete(item);}}
@@ -37,6 +44,10 @@
   source.connect(filter);filter.connect(gain);gain.connect(root.GameAudio.output(context,'effects'));
   const item={osc:source,kind:currentKind};voices.add(item);source.onended=()=>{voices.delete(item);source.disconnect();filter.disconnect();gain.disconnect();};source.start(now);source.stop(now+duration+.01);
  }
+ function recording(code,at,level){
+  const source=context.createBufferSource(),gain=context.createGain();source.buffer=buffers.get(code);gain.gain.value=level;source.connect(gain);gain.connect(root.GameAudio.output(context,'effects'));
+  const item={osc:source,kind:currentKind};voices.add(item);source.onended=()=>{voices.delete(item);source.disconnect();gain.disconnect();};source.start(context.currentTime+at);
+ }
  let currentKind='sticker';
  function play(code,{eventId,muted=false}={},kind='sticker'){
   if(muted||!eventId||!available()||!context||context.state!=='running'||seen.has(eventId))return false;
@@ -52,7 +63,12 @@
    like:[[1046,0,.13,.035,'sine'],[1318,.07,.14,.03,'sine'],[1568,.14,.19,.025,'sine']]
   };
   try{
-   if(code==='facil'){
+   if(code==='buena'&&buffers.has(code)){
+    // Hands close at 31% of each 650 ms sprite cycle. Use one real clap per closure.
+    for(let i=0;i<6;i++)recording(code,.65*.31+i*.65,.50);
+   }else if(code==='facil'&&buffers.has(code)){
+    recording(code,.7*.31,.60);
+   }else if(code==='facil'){
     // Four breathy ha-ha syllables with a falling, playful pitch.
     [0,.16,.33,.51].forEach((at,i)=>{puff(at,.045,.018,1800);syllable(285-i*22,at+.015,.13,.13,'ha',230-i*18);});
    }else if(code==='alcanzo'){

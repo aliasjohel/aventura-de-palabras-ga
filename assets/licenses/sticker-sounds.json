@@ -1,0 +1,42 @@
+{
+  "sources": {
+    "clap": {
+      "url": "https://freesound.org/people/Vrymaa/sounds/734612/",
+      "license": "CC0-1.0",
+      "extractedStart": 1.3380839002267575,
+      "extractedEnd": 1.5180839002267574,
+      "author": "Vrymaa",
+      "title": "Applause - One person solo",
+      "download": "https://cdn.freesound.org/previews/734/734612_13973196-hq.mp3",
+      "modifications": "Extract one 180 ms clap at 1.3380839002267575 s; mono 22050 Hz PCM16, peak normalization and edge fades; repeated by the game at sprite hand closures.",
+      "downloadSha256": "01ab4cd7af3d18f49857efd87ec74a956b9d486f2d6e45dcbb64e3f5967a9bec"
+    },
+    "laugh": {
+      "url": "https://freesound.org/people/NicknameLarry/sounds/513983/",
+      "license": "CC0-1.0",
+      "author": "NicknameLarry",
+      "title": "Very Cute Cartoon Laughter",
+      "download": "https://cdn.freesound.org/previews/513/513983_10418401-hq.mp3",
+      "modifications": "Mono 22050 Hz PCM16, peak normalization and edge fades; full 0.864 s effect.",
+      "downloadSha256": "014bcc486b149f68218562c63381014af23bb5a1e74793d55960078de47b4851"
+    }
+  },
+  "files": [
+    {
+      "name": "zafir-clap-cc0-v1.wav",
+      "bytes": 7982,
+      "duration": 0.18,
+      "sha256": "1c9c6767f7479570dbf23fd1154f0c5a61d871bf8a1be360e613944151ff41ad"
+    },
+    {
+      "name": "aren-laugh-cc0-v1.wav",
+      "bytes": 38148,
+      "duration": 0.8640362811791383,
+      "sha256": "26e7564544504b9187b6eec2c9b612631589d6c88eb849f448132763bd7c0dd5"
+    }
+  ],
+  "verifiedOn": "2026-12-06",
+  "license": "CC0 1.0 Universal",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "note": "The official Freesound pages identify these recordings as CC0. Attribution retained voluntarily; no endorsement is implied."
+}

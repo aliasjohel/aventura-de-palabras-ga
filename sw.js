@@ -1,5 +1,5 @@
 const CACHE_PREFIX = "aventura-palabras-runtime-";
-const CACHE_NAME = `${CACHE_PREFIX}v0421-2-guest-stickers-20261206`;
+const CACHE_NAME = `${CACHE_PREFIX}v0421-3-zafir-recordings-20261206`;
 const LEGACY_CACHE_NAMES = new Set([
   `${CACHE_PREFIX}v227`,
   `${CACHE_PREFIX}v226`,
@@ -663,6 +663,8 @@ const RESOURCE_ASSETS = [
   "./css/versus-identity.css",
   "./js/versus-identity.js",
   "./js/versus-stickers.js",
+  "./assets/sounds/stickers/zafir-clap-cc0-v1.wav",
+  "./assets/sounds/stickers/aren-laugh-cc0-v1.wav",
   "./assets/images/stickers/zafir-aplauso-v1.png",
   "./assets/images/stickers/nimbus-lengua-v1.png",
   "./assets/images/stickers/aren-risa-v1.png",
@@ -1244,7 +1246,7 @@ const ASSET_REVISIONS = {
   "./assets/images/ui/menu-button-ranking-v1.webp": "sha256-ab9244074004847b638ea796b9e7792176bdb9ee530b1679a1562047b01a83ab",
   "./assets/images/ui/menu-button-shop-v1.webp": "sha256-6e828e1a47cf7a4c97b635b00e4010d014f5ee5161668cd4bd35c2e19c55a1de",
   "./assets/images/ui/menu-button-settings-v1.webp": "sha256-a7dd3fd0d0105ae2032dde8f81ef3c5586b4f4648f93aa01dc7ae1c8aaa64c4f",
-  "./js/resource-catalog.js": "sha256-4b44a723508166ac5b08d8b2d2351e4950f7a25adbe83f961c6a80be1df928c3",
+  "./js/resource-catalog.js": "sha256-302742735c6f24bfb887a124455c96a8b102dbc2f39a0822b66d72f59f9e9929",
   "./js/resource-loader.js": "sha256-3744bdbef4d99fd7fe1a1fe993038ac38b0e1d2954ea3abffac0ba1bd422daa3",
   "./js/costume-resources.js": "sha256-834232327198732ea8aaabf243e0fdc8a4900fa5d3075e551c8d95f1e82d700c",
   "./assets/images/perfil/miniaturas/azrak-base.webp": "sha256-226b633fadf0e7280ee7e712339a452c5699a603ead56f759ae5cbf1fbe30f01",
@@ -1531,9 +1533,11 @@ const ASSET_REVISIONS = {
   "./assets/images/perfil/marco-fuego-v1.png": "sha256-c13de0f13b358fb1adc044365f5b5b7fa05af076aaedb15d1a4f6167d32f38d5",
   "./assets/images/perfil/marco-arcano-v1.png": "sha256-d564d1035e92ebde8bf106d080b5fee6fb74aa7007a1ad631af142e7d28ab92a",
   "./assets/images/perfil/marco-real-v1.png": "sha256-779730399f0a11b044c321dc015c91941abd4e47b03dc9174b1300ed4867eef5",
-  "./css/versus-identity.css": "sha256-8aa9bdc32578dacaa65be3940187bd2973de7d970a39ca0c87d9ea752c8feeef",
+  "./css/versus-identity.css": "sha256-8e0c94291c0d670151a9221ca3520788f31100d77b2d09f9c8c14f3c7ded53ae",
   "./js/versus-identity.js": "sha256-a21202ce8ec68ba4e8d67ec48a9852e13ea844f3a34468853f2ca2f563babc36",
   "./js/versus-stickers.js": "sha256-533ee01cf73e36d3d49dc9f07c3af74d4de34f0032e817afd61557e01d314bc1",
+  "./assets/sounds/stickers/zafir-clap-cc0-v1.wav": "sha256-1c9c6767f7479570dbf23fd1154f0c5a61d871bf8a1be360e613944151ff41ad",
+  "./assets/sounds/stickers/aren-laugh-cc0-v1.wav": "sha256-26e7564544504b9187b6eec2c9b612631589d6c88eb849f448132763bd7c0dd5",
   "./assets/images/stickers/zafir-aplauso-v1.png": "sha256-84d71ee8b12a834eafba1bd9b7b0835e78ea45dd4f85c5f38fb756fb691c06b1",
   "./assets/images/stickers/nimbus-lengua-v1.png": "sha256-120086b23b0c1d0d73a52adeb79d6d549e68775020e77f7d334373f36e6ec057",
   "./assets/images/stickers/aren-risa-v1.png": "sha256-db668d8d56ea410f3edb075b28b1abc7e2a00833d6a0e080b9d6194fdd0881f9",
@@ -2025,7 +2029,7 @@ const ASSET_REVISIONS = {
   "./js/google-account-browser.js": "sha256-f9b65412355bba96d63038760fbc0d7f534bda9e24379cf2e4636891ab26de80",
   "./css/versus-polish.css": "sha256-df8cc7db248cb1ce113ff364ccfd1f7e84a5cbece5f35a41d6b4f5f9c11d00c5",
   "./css/duel-like-notice.css": "sha256-e587c4e8554eafa7e164281dead278cbc0cbcb49ec69a488e4a2905c3e74c2c1",
-  "./js/versus-expression-audio.js": "sha256-a62d6cd54131a2a243ff7ff9386a156a46930df9e6e6a376c29ebadbe890bb4a",
+  "./js/versus-expression-audio.js": "sha256-c92bc31767396592576eb87beb7e7a21c7c70b00be12d07d4136133a5928b6d5",
   "./js/duel-like-notice.js": "sha256-5316e81d6b1ae6252ea8f947b85fefffb0e4e1d69a56acace5e7f81f38497183"
 };
 const LEGACY_RESOURCE_REVISIONS = {

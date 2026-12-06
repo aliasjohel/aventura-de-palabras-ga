@@ -33,3 +33,7 @@
 
 /* Mirror the cropped sticker, preserving sprite frames and readable player aliases. */
 #mensajeDueloRival .versus-sticker { transform: scaleX(-1); }
+
+/* Zafir was drawn facing left; normalize both frames before applying the receiver side. */
+.versus-sticker[data-sticker="buena"] { transform: scaleX(-1); }
+#mensajeDueloRival .versus-sticker[data-sticker="buena"] { transform: none; }

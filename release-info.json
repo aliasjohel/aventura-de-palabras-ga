@@ -1,12 +1,11 @@
 {
-  "version": "0.4.21.2",
+  "version": "0.4.21.3",
   "platform": "pwa",
   "androidVersionCode": 23,
   "changes": [
-    "guest-name-required-before-match-search",
-    "received-stickers-face-opponent",
-    "original-cartoon-sticker-sounds",
-    "es-en-pt-BR-guest-search-guidance"
+    "zafir-sticker-facing-both-players",
+    "cc0-real-claps-synchronized-with-sticker",
+    "cc0-short-cartoon-laugh"
   ],
   "databaseMigrations": 0
 }
