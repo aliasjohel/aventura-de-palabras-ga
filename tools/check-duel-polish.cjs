@@ -9,6 +9,24 @@ try{
  const context=await browser.newContext({viewport:{width:844,height:390},serviceWorkers:'block'});await context.route('**/*',r=>new URL(r.request().url()).origin!==base?r.abort():new URL(r.request().url()).pathname==='/pilot-gate.js'?r.fulfill({contentType:'text/javascript',body:'/* Admission tested separately; this fixture never authenticates. */'}):r.continue());const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.goto(base,{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>typeof mostrarPantalla==='function'&&globalThis.DuelLikeNotice);await page.evaluate(()=>I18n.ready);
  await page.evaluate(()=>{document.getElementById('introOficial')?.remove();document.querySelector('.app').inert=false;document.body.classList.remove('intro-pendiente','menu-fondo-pendiente','menu-entrada','menu-camara-inicio');mostrarPantalla(pantallaPreparacionVersus);});
+
+ // Search must explain missing names before any connection or resource work.
+ await page.evaluate(()=>{window.__prepareOriginal=prepararRecursosMultijugador;window.__connectOriginal=asegurarConexionSalasVersus;window.__searchPreparationCalls=0;prepararRecursosMultijugador=async()=>{__searchPreparationCalls++;};asegurarConexionSalasVersus=async()=>{throw Error('Synthetic connection failure');};mostrarPantalla(pantallaSalaVersus);aliasSalaVersus.closest('label').hidden=false;for(let node=document.getElementById('btnBuscarPartida');node;node=node.parentElement){node.hidden=false;node.classList.remove('oculto');}});
+ for(const language of ['es','en','pt-BR']){
+  await page.evaluate(lang=>I18n.setPreference(lang),language);
+  for(const mode of ['classic','ranked'])for(const name of ['', '   ', 'A']){
+   await page.evaluate(({mode,name})=>{document.querySelector('input[name="modoOnline"][value="'+mode+'"]').checked=true;aliasSalaVersus.value=name;},{mode,name});
+   await page.locator('#btnBuscarPartida').click();
+   assert.equal(await page.locator('#estadoBusqueda').textContent(),await page.evaluate(()=>GameUI.resolve(GameUI.key('multiplayer.searchNameRequired'))));
+   assert.equal(await page.locator('#aliasSalaVersus').getAttribute('aria-invalid'),'true');assert.equal(await page.locator('#aliasSalaVersus').evaluate(e=>document.activeElement===e),true);
+   assert.equal(await page.locator('#btnBuscarPartida').isEnabled(),true);assert.equal(await page.evaluate(()=>__searchPreparationCalls),0);
+  }
+  checks.push({case:'missing-name-before-network-classic-ranked',language});
+ }
+ await page.locator('#aliasSalaVersus').fill('Nimbus');assert.notEqual(await page.locator('#aliasSalaVersus').getAttribute('aria-invalid'),'true');
+ await page.locator('#btnBuscarPartida').click();await page.waitForFunction(()=>__searchPreparationCalls===1&&!busquedaPublicaActiva);
+ assert.notEqual(await page.locator('#estadoBusqueda').textContent(),await page.evaluate(()=>GameUI.resolve(GameUI.key('multiplayer.searchNameRequired'))));checks.push({case:'valid-name-reaches-connection-real-failure-preserved'});
+ await page.evaluate(()=>{prepararRecursosMultijugador=__prepareOriginal;asegurarConexionSalasVersus=__connectOriginal;mostrarPantalla(pantallaPreparacionVersus);});
  for(const language of ['es','en','pt-BR']){
   await page.evaluate(lang=>I18n.setPreference(lang),language);
   for(const viewport of [{width:844,height:390},{width:568,height:320},{width:390,height:844},{width:320,height:740}]){
@@ -25,7 +43,14 @@ try{
  for(const viewport of [{width:844,height:390},{width:568,height:320}]){await page.setViewportSize(viewport);assert.equal(await page.locator('#chatRapidoVersus').evaluate(e=>e.parentElement.classList.contains('versus-arena')),true);const overlap=await page.evaluate(()=>{const a=document.getElementById('abrirMensajesVersus').getBoundingClientRect();return ['tiempoVersusUno','vidasVersusUno','tiempoVersusDos','vidasVersusDos'].some(id=>{const b=document.getElementById(id).getBoundingClientRect();return a.left<b.right&&a.right>b.left&&a.top<b.bottom&&a.bottom>b.top;});});assert.equal(overlap,false);checks.push({case:'sticker-control-clear-of-timers',...viewport});}
  await page.setViewportSize({width:844,height:390});await page.locator('#abrirMensajesVersus').click();assert.equal(await page.locator('#panelMensajesVersus').isVisible(),true);assert.equal(await page.locator('#opcionesMensajesVersus button').count(),6);await page.keyboard.press('Escape');assert.equal(await page.locator('#panelMensajesVersus').isVisible(),false);
  await page.evaluate(()=>{window.__stickerSounds=[];window.__originalExpressionAudio=VersusExpressionAudio;globalThis.VersusExpressionAudio={...VersusExpressionAudio,playSticker:(code,event)=>{__stickerSounds.push({code,...event});return true;}};const update=()=>VersusIdentity.actualizar({sala:__stickerSala,usuarioId:'A',enviar:async()=>{},activo:true,matchId:'M'});__stickerSala.jugadores[0].mensajeRapido='buena';__stickerSala.jugadores[0].mensajeEn=new Date().toISOString();update();update();__stickerSala.jugadores[1].mensajeRapido='suerte';__stickerSala.jugadores[1].mensajeEn=new Date().toISOString();update();window.__updateStickers=update;});
- assert.deepEqual(await page.evaluate(()=>__stickerSounds.map(s=>s.code)),['buena','suerte']);await page.evaluate(()=>{VersusIdentity.setAccountMuted(true);__stickerSala.jugadores[1].mensajeEn=new Date(Date.now()+1).toISOString();__updateStickers();VersusIdentity.setAccountMuted(false);globalThis.VersusExpressionAudio=__originalExpressionAudio;});checks.push({case:'sender-and-receiver-stickers-once-per-confirmed-update'});
+ assert.deepEqual(await page.evaluate(()=>__stickerSounds.map(s=>s.code)),['buena','suerte']);
+ for(const reducedMotion of ['no-preference','reduce']){
+  await page.emulateMedia({reducedMotion});
+  const facing=await page.evaluate(()=>{const own=document.querySelector('#mensajeDueloPropio .versus-sticker'),peer=document.querySelector('#mensajeDueloRival .versus-sticker');return {own:getComputedStyle(own).transform,peer:getComputedStyle(peer).transform,alias:getComputedStyle(document.querySelector('#mensajeDueloRival .sticker-alias')).transform};});
+  assert.equal(facing.own,'none');assert.equal(facing.peer,'matrix(-1, 0, 0, 1, 0, 0)');assert.equal(facing.alias,'none');checks.push({case:'stickers-face-opponent-alias-readable',reducedMotion});
+ }
+ await page.screenshot({path:path.join(out,'stickers-facing-opponent-844.png')});
+await page.evaluate(()=>{VersusIdentity.setAccountMuted(true);__stickerSala.jugadores[1].mensajeEn=new Date(Date.now()+1).toISOString();__updateStickers();VersusIdentity.setAccountMuted(false);globalThis.VersusExpressionAudio=__originalExpressionAudio;});checks.push({case:'sender-and-receiver-stickers-once-per-confirmed-update'});
  await page.evaluate(()=>{finalizarContextoPalabras();window.__owner='A';const store=CosmeticStore;globalThis.CosmeticStore={...store,read:()=>({...store.read(),accountId:__owner})};window.__receipt={userId:'A',items:[]};window.__reads=0;window.__soundCalls=0;window.__valid=true;globalThis.VersusExpressionAudio={...VersusExpressionAudio,playLike(){__soundCalls++;return true;}};window.__adapter={obtenerUsuarioId:()=>__owner,comunidad:async()=>{__reads++;return structuredClone(__receipt);}};DuelLikeNotice.start({matchId:'M',adapter:__adapter,user:'A',opponentId:'B',valid:()=>__valid});});
  await page.waitForFunction(()=>__reads>0);await page.clock.install();
  for(const [language,needle]of [['es','te dio un Me gusta'],['en','sent you a like'],['pt-BR','enviou uma curtida']]){

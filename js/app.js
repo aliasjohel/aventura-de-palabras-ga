@@ -2226,9 +2226,23 @@ async function cancelarBusquedaPublica() {
   }
 }
 
+aliasSalaVersus.addEventListener('input', () => {
+  if (aliasSalaVersus.getAttribute('aria-invalid') === 'true') {
+    aliasSalaVersus.removeAttribute('aria-invalid');
+    GameUI.text(estadoBusqueda, '');
+  }
+});
 btnBuscarPartida.addEventListener("click", async () => {
   if (busquedaPublicaActiva) return;
   mostrarErrorSalaVersus('');
+  // Validate locally before loading resources, authenticating or starting the queue.
+  if (VersusRoom.limpiarAlias(aliasSalaVersus.value).length < 2) {
+    GameUI.text(estadoBusqueda, GameUI.key('multiplayer.searchNameRequired'));
+    aliasSalaVersus.setAttribute('aria-invalid', 'true');
+    aliasSalaVersus.focus();
+    return;
+  }
+  aliasSalaVersus.removeAttribute('aria-invalid');
   mostrarBusquedaActiva(true);
   OnlineUI.text(estadoBusqueda, "Conectando…");
   try {

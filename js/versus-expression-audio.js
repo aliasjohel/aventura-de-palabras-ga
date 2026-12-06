@@ -17,6 +17,26 @@
   osc.connect(gain);gain.connect(root.GameAudio.output(context,'effects'));
   const item={osc,kind:currentKind};voices.add(item);osc.onended=()=>{voices.delete(item);osc.disconnect();gain.disconnect();};osc.start(now);osc.stop(now+duration+.015);
  }
+
+ // Voiced cartoon syllables, synthesized from a fundamental and two vowel resonances.
+ function syllable(frequency,at,duration,level,vowel='ha',endFrequency=frequency*.8){
+  const osc=context.createOscillator(),envelope=context.createGain(),now=context.currentTime+at;
+  osc.type='sawtooth';osc.frequency.setValueAtTime(frequency,now);osc.frequency.exponentialRampToValueAtTime(endFrequency,now+duration);
+  envelope.gain.setValueAtTime(0,now);envelope.gain.linearRampToValueAtTime(level,now+.018);envelope.gain.exponentialRampToValueAtTime(.0001,now+duration);
+  const filters=(vowel==='ha'?[800,1250]:[450,900]).map(f=>{const filter=context.createBiquadFilter();filter.type='bandpass';filter.frequency.value=f;filter.Q.value=4;osc.connect(filter);filter.connect(envelope);return filter;});
+  envelope.connect(root.GameAudio.output(context,'effects'));
+  const item={osc,kind:currentKind};voices.add(item);osc.onended=()=>{voices.delete(item);osc.disconnect();filters.forEach(f=>f.disconnect());envelope.disconnect();};osc.start(now);osc.stop(now+duration+.02);
+ }
+ // Fresh generated noise supplies claps and breath; this contains no recorded sample.
+ function puff(at,duration,level,frequency){
+  const source=context.createBufferSource(),filter=context.createBiquadFilter(),gain=context.createGain(),now=context.currentTime+at;
+  const buffer=context.createBuffer(1,Math.ceil(context.sampleRate*duration),context.sampleRate),data=buffer.getChannelData(0);
+  for(let i=0;i<data.length;i++)data[i]=Math.random()*2-1;
+  source.buffer=buffer;filter.type='bandpass';filter.frequency.value=frequency;filter.Q.value=.8;
+  gain.gain.setValueAtTime(level,now);gain.gain.exponentialRampToValueAtTime(.0001,now+duration);
+  source.connect(filter);filter.connect(gain);gain.connect(root.GameAudio.output(context,'effects'));
+  const item={osc:source,kind:currentKind};voices.add(item);source.onended=()=>{voices.delete(item);source.disconnect();filter.disconnect();gain.disconnect();};source.start(now);source.stop(now+duration+.01);
+ }
  let currentKind='sticker';
  function play(code,{eventId,muted=false}={},kind='sticker'){
   if(muted||!eventId||!available()||!context||context.state!=='running'||seen.has(eventId))return false;
@@ -31,7 +51,21 @@
    suerte:[[1250,0,.12,.035,'sine'],[1880,.10,.18,.025,'sine']],
    like:[[1046,0,.13,.035,'sine'],[1318,.07,.14,.03,'sine'],[1568,.14,.19,.025,'sine']]
   };
-  try{for(const note of patterns[code]||[])tone(...note);return true;}catch{stop(kind);return false;}
+  try{
+   if(code==='facil'){
+    // Four breathy ha-ha syllables with a falling, playful pitch.
+    [0,.16,.33,.51].forEach((at,i)=>{puff(at,.045,.018,1800);syllable(285-i*22,at+.015,.13,.13,'ha',230-i*18);});
+   }else if(code==='alcanzo'){
+    // A short fluttering raspberry for Nimbus sticking out its tongue.
+    for(let i=0;i<9;i++)syllable(105+i*5,i*.043,.055,.065,'oo',75+i*3);
+    puff(0,.39,.035,1300);
+   }else if(code==='buena'){
+    [0,.12,.24].forEach(at=>{puff(at,.085,.20,1500);tone(210,at,.04,.035,'triangle',130);});
+   }else if(code==='revancha'){
+    syllable(320,0,.34,.10,'oo',165);tone(520,.04,.30,.018,'sine',290);
+   }else{for(const note of patterns[code]||[])tone(...note);}
+   return true;
+  }catch{stop(kind);return false;}
  }
  root.VersusExpressionAudio=Object.freeze({
   playSticker:(code,options)=>allowed.has(code)&&play(code,options,'sticker'),

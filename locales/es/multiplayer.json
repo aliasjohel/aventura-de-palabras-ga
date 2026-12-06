@@ -1,4 +1,5 @@
 {
+  "searchNameRequired": "Escribí tu nombre de jugador (al menos 2 caracteres) para buscar una partida.",
   "preparationGuide": {
     "progress": "{step} / {total}",
     "practice": "Esta práctica no envía palabras ni consume tiempo de una partida. Podés repetirla desde Cómo jugar en Multijugador.",

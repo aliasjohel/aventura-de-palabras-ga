@@ -1,13 +1,12 @@
 {
-  "version": "0.4.21.1",
+  "version": "0.4.21.2",
   "platform": "pwa",
   "androidVersionCode": 23,
   "changes": [
-    "fantasy-secret-word-preparation",
-    "character-anchored-sticker-control",
-    "six-original-procedural-sticker-effects",
-    "confirmed-live-duel-like-notice",
-    "es-en-pt-BR-duel-polish"
+    "guest-name-required-before-match-search",
+    "received-stickers-face-opponent",
+    "original-cartoon-sticker-sounds",
+    "es-en-pt-BR-guest-search-guidance"
   ],
   "databaseMigrations": 0
 }

@@ -1,4 +1,5 @@
 {
+  "searchNameRequired": "Enter your player name (at least 2 characters) to search for a match.",
   "preparationGuide": {
     "progress": "{step} / {total}",
     "practice": "This practice sends no words and uses no match time. Open it again from How to play in Multiplayer.",
