@@ -1,5 +1,5 @@
 const CACHE_PREFIX = "aventura-palabras-runtime-";
-const CACHE_NAME = `${CACHE_PREFIX}v0421-4-aren-identity-20261208`;
+const CACHE_NAME = `${CACHE_PREFIX}v0421-4-aren-icons-20261208`;
 const LEGACY_CACHE_NAMES = new Set([
   `${CACHE_PREFIX}v227`,
   `${CACHE_PREFIX}v226`,
@@ -1087,6 +1087,7 @@ RESOURCE_ASSETS.push("./css/versus-polish.css", "./css/duel-like-notice.css", ".
 const CORE_ASSETS = RESOURCE_ASSETS.filter(path =>
   !/\.(?:png|webp|jpe?g|mp3|wav|ogg|mp4)$/i.test(path)
   || /assets\/images\/(?:intro\/(?:libro-intro-sin-cristal|cristal-icono)\.png|fondos\/menu-inicio-aventura\.png|ui\/menu-(?:logo-fantasia-v2|button-(?:adventure|modes|ranking|shop|settings)-v1)\.webp)/.test(path)
+  || /assets\/icons\/[^/]+\.png$/.test(path)
   || /assets\/sounds\/(?:melodia-menu|cristal-casilla)\.mp3/.test(path)
   || /assets\/sounds\/menu-impacto-roca-v1\.wav/.test(path));
 
@@ -1250,7 +1251,7 @@ const ASSET_REVISIONS = {
   "./assets/images/ui/menu-button-ranking-v1.webp": "sha256-ab9244074004847b638ea796b9e7792176bdb9ee530b1679a1562047b01a83ab",
   "./assets/images/ui/menu-button-shop-v1.webp": "sha256-6e828e1a47cf7a4c97b635b00e4010d014f5ee5161668cd4bd35c2e19c55a1de",
   "./assets/images/ui/menu-button-settings-v1.webp": "sha256-a7dd3fd0d0105ae2032dde8f81ef3c5586b4f4648f93aa01dc7ae1c8aaa64c4f",
-  "./js/resource-catalog.js": "sha256-a0b98e2e8b9b9fc1ca2a2d1322e90f4ca1dae7bc8ee1eaf31e3040af81c363b1",
+  "./js/resource-catalog.js": "sha256-4910f0f2d654751f7dbf1ccd1ddbbfb2e412c617a3f5c6ceefdda0b3c68a2460",
   "./js/resource-loader.js": "sha256-3744bdbef4d99fd7fe1a1fe993038ac38b0e1d2954ea3abffac0ba1bd422daa3",
   "./js/costume-resources.js": "sha256-834232327198732ea8aaabf243e0fdc8a4900fa5d3075e551c8d95f1e82d700c",
   "./assets/images/perfil/miniaturas/azrak-base.webp": "sha256-226b633fadf0e7280ee7e712339a452c5699a603ead56f759ae5cbf1fbe30f01",
@@ -1678,8 +1679,8 @@ const ASSET_REVISIONS = {
   "./assets/images/cinematicas/bosque-kairos/informe-sombra-v1.png": "sha256-92441299f45b224410db5bfdcb8a478bc15e574731c08c2f53cb434737f46768",
   "./assets/images/cinematicas/bosque-kairos/guardiana-revelada-v1.png": "sha256-b72b6da46a5c789b2cba9e45e3a4f2ad493db4b7cd80a786c09282f419f3b27b",
   "./js/pwa.js": "sha256-3ea3fc211897e015e4d1e784fe4b7f709c4f298f5e5b302ef65adc4f01f457d6",
-  "./assets/icons/icon-192.png": "sha256-197cc1d70461ce213728833900b9ebd7121e86a5e86e5f4080ae008a120fbd0e",
-  "./assets/icons/icon-512.png": "sha256-963213d2e3a94a65bbcc1c35ca0e245973de3fe76c1701986f5360c2fe46568e",
+  "./assets/icons/icon-192.png": "sha256-f7bebdb042ad116dcc7dbca4acdfdaaee56e43d83086142d1f771d60704a7142",
+  "./assets/icons/icon-512.png": "sha256-c6f9d54965ed3eedfc3b16d38a5a4f2d9bdd021ccf17c7e3173a736e657a2a01",
   "./assets/images/intro/libro-intro-sin-cristal.png": "sha256-80370ebe316fefb1ee769fe59b4f2dc33284f11f550021f67f6f4b2719ab4623",
   "./assets/images/intro/cristal-icono.png": "sha256-7074cb23d381df471ca177b4ea9568fe8dfbe3e32b62ecef2b7f6f2775164877",
   "./assets/images/elementos/tronco-antiguo-caido-bosque.png": "sha256-efef3a6c677d54b8a17bda07973350342342b4da291b9f990958e64dbaa22c02",
@@ -1757,7 +1758,7 @@ const ASSET_REVISIONS = {
   "./assets/images/ambiente/desierto/lagartija-camina-4.png": "sha256-c5bceaa6b06303446822ec18643646ea8843f25540eb384f6ca4806e0cdc896d",
   "./assets/images/ambiente/desierto/pasto-seco-viento.png": "sha256-cc511b8dd1fb9b6a879b425e545806595096191786b55c280ca9ffbd4deaeb6e",
   "./assets/images/fondos/bosque-6-lobos-v2.png": "sha256-5413dc54d2f4a39e0eb3cfba2fe08e848bc745f0141b956db1349aabcc8afd6e",
-  "./assets/icons/icon-maskable-512.png": "sha256-5b91fca94a86605cbc2ff8d030c40db7ffb639abc171ab648aceb213d670fb75",
+  "./assets/icons/icon-maskable-512.png": "sha256-85bd66bcb7c31931b39ffa08791cf8c4c567f76528c1ebab1edd6f3a90be2dd1",
   "./assets/images/elements/cristal-sabiduria-esmeralda.png": "sha256-0a8781af1ffa03dab584f2a696e74c2e83b5f3efb8ecdab3a6ca478946264310",
   "./assets/images/elements/cristal-sabiduria-dorado-v2.png": "sha256-fa9239a42c02e5e6506ea019ed1fead82f092eaaa7ce5e7654710c5cf9f9fbb0",
   "./assets/images/elements/mural-dragon-bosque.png": "sha256-958ff615ce85c42062615eb8abbe57c626ff0ffd1d2ade4ac51c7cb370f94201",
@@ -1948,8 +1949,8 @@ const ASSET_REVISIONS = {
   "./assets/images/personajes/versus/kairos-final-kalamo-v1.png": "sha256-981b883bb449cc90b1d6c5f9a543a9045d0ed83352a4d5e67a21ff34cbdc2cab",
   "./assets/images/personajes/versus/kairos-final-kairos-v1.png": "sha256-b0f4975164aa339e1303e5f0bd4d3d387d1d55acdbd6b2afcf3c9ce45486bb22",
   "./assets/images/personajes/versus/kairos-final-explorador-concepto-v1.png": "sha256-1105db7b72fbfc40abaadbdab229bd6914199f785a3a30f7c4262bb883e9f6b8",
-  "./assets/icons/apple-touch-icon.png": "sha256-e439390e714684238c0c83e4633aaf135bbc17c9c645f64188dcd0f7df6cddc0",
-  "./assets/icons/favicon-32.png": "sha256-f7e55085d5e1da8e484caa2639daf19e4094bcde188af4245e63090c8f58ef32",
+  "./assets/icons/apple-touch-icon.png": "sha256-c8e806dee87ce5296d7b3c7927d0a41463a1c21778fdb9488b7d4ef0dca91530",
+  "./assets/icons/favicon-32.png": "sha256-c5ce39abb6c565329207e87e74031bde6f1e08de1e313dd887ebfd89da4a6c1d",
   "./js/kalamo-desert.js": "sha256-8664aa241e89c1fdf07d47871c5de2d137f45401cb76c89c513fa43ddc860510",
   "./assets/images/cinematicas/desierto-calamo/robo-mapa-v1.png": "sha256-4a3eb54c2eb5d743dba690eceab57c3ae1f8f874456de871cb3556ff0c01b616",
   "./assets/images/elementos/reloj-kairos-teclado-v1.png": "sha256-2c1945902992498af8b25546d421d5010c3a009e9a642ed783181542ca6e0f81",
@@ -2264,8 +2265,6 @@ const LEGACY_RESOURCE_REVISIONS = {
   "./assets/images/cinematicas/bosque-kairos/ataque-v1.png": "legacy-v93-v95",
   "./assets/images/cinematicas/bosque-kairos/informe-sombra-v1.png": "legacy-v93-v95",
   "./assets/images/cinematicas/bosque-kairos/guardiana-revelada-v1.png": "legacy-v93-v95",
-  "./assets/icons/icon-192.png": "legacy-v93-v95",
-  "./assets/icons/icon-512.png": "legacy-v93-v95",
   "./assets/images/intro/libro-intro-sin-cristal.png": "legacy-v93-v95",
   "./assets/images/intro/cristal-icono.png": "legacy-v93-v95",
   "./assets/images/elementos/tronco-antiguo-caido-bosque.png": "20260820-aventura-tronco-19",
@@ -2343,7 +2342,6 @@ const LEGACY_RESOURCE_REVISIONS = {
   "./assets/images/ambiente/desierto/lagartija-camina-4.png": "20260827-lagartija-caminata-1",
   "./assets/images/ambiente/desierto/pasto-seco-viento.png": "20260826-fauna-desierto-1",
   "./assets/images/fondos/bosque-6-lobos-v2.png": "20260817-lobos-alineados-1",
-  "./assets/icons/icon-maskable-512.png": "legacy-v93-v95",
   "./assets/images/elements/cristal-sabiduria-esmeralda.png": "legacy-v93-v95",
   "./assets/images/elements/cristal-sabiduria-dorado-v2.png": "20260821-desierto-correcciones-1",
   "./assets/images/elements/mural-dragon-bosque.png": "legacy-v93-v95",
@@ -2533,8 +2531,6 @@ const LEGACY_RESOURCE_REVISIONS = {
   "./assets/images/personajes/versus/kairos-final-kalamo-v1.png": "20260824-kairos-finales-ilustrados-1",
   "./assets/images/personajes/versus/kairos-final-kairos-v1.png": "20260902-personajes-estilizados-2",
   "./assets/images/personajes/versus/kairos-final-explorador-concepto-v1.png": "20260823-kairos-5",
-  "./assets/icons/apple-touch-icon.png": "legacy-v93-v95",
-  "./assets/icons/favicon-32.png": "legacy-v93-v95",
   "./js/kalamo-desert.js": "aventura-palabras-runtime-v347",
   "./assets/images/cinematicas/desierto-calamo/robo-mapa-v1.png": "legacy-v93-v95",
   "./assets/images/elementos/reloj-kairos-teclado-v1.png": "legacy-v93-v95",

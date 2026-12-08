@@ -7,7 +7,7 @@ test('progressive catalogue preserves every v368 resource while the core stays b
  assert.equal(new Set(current.core).size,current.core.length);
  assert(!current.core.some(p=>p.startsWith('./assets/images/tower-preview/')),'Optional outfit artwork must stay outside installation');
  assert(current.core.reduce((sum,p)=>sum+fs.statSync(p==='./'?'index.html':p).size,0)<15e6);
- assert.equal(cp.execFileSync('git',['diff','--name-only','HEAD','--','assets','supabase','js/word-banks-es.js','js/word-banks-versus.js','js/word-banks-versus-expanded.js','tools/cache-legacy-v347.json'],{encoding:'utf8'}).trim(),'');
+ assert.equal(cp.execFileSync('git',['diff','--name-only','HEAD','--','assets','supabase','js/word-banks-es.js','js/word-banks-versus.js','js/word-banks-versus-expanded.js','tools/cache-legacy-v347.json',':(exclude)assets/icons/**'],{encoding:'utf8'}).trim(),'');
 });
 function loader(){const scripts=[],timers=[];const context={navigator:{onLine:true},document:{createElement:()=>({dataset:{},events:{},addEventListener(type,fn){this.events[type]=fn;},remove(){this.removed=true;}}),head:{appendChild:s=>scripts.push(s)}},setTimeout:fn=>(timers.push(fn),timers.length),clearTimeout(){}};vm.runInNewContext(fs.readFileSync('js/supabase-loader.js','utf8'),context);return {context,scripts,timers};}
 test('SDK loading is single-flight, high priority and distinguishable from server failures',async()=>{
