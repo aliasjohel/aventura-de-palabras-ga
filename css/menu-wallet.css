@@ -48,7 +48,7 @@ body #pantallaMenu.activa { height: 100dvh; min-height: 0; }
     #pantallaMenu .menu-moneda { flex-basis: 22px; width: 22px; height: 22px; font-size: 13px; }
     #menuSaldoValor { font-size: 14px; }
     body #pantallaMenu .menu-recursos + .menu-contenido { flex: 0 1 auto; min-height: 0; max-height: none; margin: 0 auto; width: min(100%,410px); padding: 12px; gap: 7px; overflow-y: auto; }
-    #pantallaMenu .menu-contenido .studio { margin: 0; font-size: 17px; }
+    #pantallaMenu .menu-contenido .studio { margin: 0; font-size: 14.45px; }
     #pantallaMenu .menu-contenido .subtitulo { margin: 0; font-size: 15px; }
     #pantallaMenu .menu-contenido .estado-offline-juego { margin: 0; padding: 7px 10px; font-size: 11px; }
     #pantallaMenu .menu-actualizaciones { min-height: 44px; font-size: 11px; }

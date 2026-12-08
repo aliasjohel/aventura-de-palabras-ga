@@ -1,5 +1,5 @@
 const CACHE_PREFIX = "aventura-palabras-runtime-";
-const CACHE_NAME = `${CACHE_PREFIX}v0421-4-aren-icons-20261208`;
+const CACHE_NAME = `${CACHE_PREFIX}v0421-5-menu-type-20261208`;
 const LEGACY_CACHE_NAMES = new Set([
   `${CACHE_PREFIX}v227`,
   `${CACHE_PREFIX}v226`,
@@ -1234,8 +1234,8 @@ const ASSET_REVISIONS = {
   "./assets/images/tower-preview/aren-campeon-preparacion-v1.webp": "sha256-dab04457978fd2258feb286264a731286b8836f8ba0d16c89fb7d71594ac48ac",
   "./assets/images/tower-preview/aren-campeon-vidrio-v1.webp": "sha256-3fc110321c34224e8084b34548d8d7fdb6538e14dbde7d5ca8ea2cd6399b402c",
   "./assets/sounds/menu-impacto-roca-v1.wav": "sha256-265389468bc81c463150fa08ca2d60114807e87afc2966ef18636554a370395f",
-  "./css/menu-fantasy.css": "sha256-2a2a41b60cf929d6d10435abd5c8a20a3816da00804e30d604095a29fa60992e",
-  "./css/menu-wallet.css": "sha256-e59c9276b41e75af30468dc15ab8f3f25d045eb93f3015b829b0a7b5b723f06b",
+  "./css/menu-fantasy.css": "sha256-dba4739b0d6a45c9c4dba05cb001dea6a64f75c831636078e5b92a320fc3bbab",
+  "./css/menu-wallet.css": "sha256-56805dad49e083f9038e75f2f41d67f09d9a74d442092331ab86f5d4abc94725",
   "./js/menu-effects.js": "sha256-856c44cc0d3e9b48c22471bd62995367011f6b8a8e1c3d096189513bb00ebdbc",
   "./assets/images/ui/menu-logo-fantasia-v2.webp": "sha256-c18201d7164953aa58101b0c6c07bf3e7f8f32e07e2eb0128c3ffeeb1e5c513d",
   "./assets/images/ui/menu-button-adventure-v1.webp": "sha256-511977b61176cee0e2a204c756c3b798c13640f915d0e2a3dafa64191d5e9a03",
@@ -1565,8 +1565,8 @@ const ASSET_REVISIONS = {
   "./js/public-player-profile.js": "sha256-7d5baa433d26631235dbe3fff4a3d4a01b79935b6a02b7350eb3e371233fdaf9",
   "./js/match-likes.js": "sha256-a96befb24dac2e802f4e9318221e02488ef938400d8eead0b7278f8b160744d5",
   "./js/menu-wallet.js": "sha256-b6dfeea9d16dd67d4181b8c768c0b990a38332659d21bf17515aae2105745f9c",
-  "./": "sha256-2a4c4ca1b4792548ad69a9c7787ae78daeeb85ea2ac140b24c7eb8f4c5370bfb",
-  "./index.html": "sha256-2a4c4ca1b4792548ad69a9c7787ae78daeeb85ea2ac140b24c7eb8f4c5370bfb",
+  "./": "sha256-454a6abe704059f2eee6e15281538c99183c2d38a61ee942ea05ea3e7500cd23",
+  "./index.html": "sha256-454a6abe704059f2eee6e15281538c99183c2d38a61ee942ea05ea3e7500cd23",
   "./manifest.json": "sha256-0e13b8eead0334230d7938c1bb993fe4d854f502099689dd459d9c3adb806bde",
   "./manifest.es.json": "sha256-7a753cf160ce5a09502463ad0e5b42f60bd5dbca9e1b120eefb98be8553d5ef5",
   "./manifest.en.json": "sha256-fac4c6ba6a9143baf6aefaa35466f74764ce9874a2ffd86b142991c90799ac1a",
