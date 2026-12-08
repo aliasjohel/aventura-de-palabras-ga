@@ -1,5 +1,5 @@
 {
-  "title": "Aventura de Palabras",
+  "title": "Aren: The Five Crystals",
   "subtitle": "Explore worlds by solving words",
   "adventure": "🗺️ Adventure",
   "modes": "⚔️ Game modes",
@@ -58,5 +58,7 @@
   "singleAdventure": "SINGLE PLAYER · ADVENTURE",
   "adventureTitle": "Adventure",
   "adventureDescription": "Join Aren, explore the five worlds and gather the crystals.",
-  "enterAdventure": "Explore the worlds"
+  "enterAdventure": "Explore the worlds",
+  "crystalTitle": "The Five Crystals",
+  "introLabel": "Introduction to Aren: The Five Crystals"
 }

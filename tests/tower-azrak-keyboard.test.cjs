@@ -11,7 +11,7 @@ function context(){const animations=[],buttons=['Q','W'].map(textContent=>({text
   animarTeclaCalaveraIgneaVersus:(value,received,present)=>{animations.push({value,received,present});},
   limpiarQuemaduraTecladoVersus:()=>buttons.forEach(b=>b.classList.values.clear()),
  };
- for(const name of ['mostrarProgresoDueloAventura','actualizarVidasVersus','actualizarIntentosVersus','actualizarTiemposVersus','actualizarPanelHabilidadVersus','sincronizarTecladoDueloAventura','reproducirPulsacionTeclaVersus'])c[name]=()=>{};
+ for(const name of ['mostrarProgresoDueloAventura','actualizarVidasVersus','actualizarIntentosVersus','actualizarTiemposVersus','actualizarPanelHabilidadVersus','sincronizarTecladoDueloAventura','reproducirPulsacionTeclaVersus','reproducirAtaqueRivalVersus'])c[name]=()=>{};
  vm.createContext(c);vm.runInContext(extract('letrasCalaveraDueloAutoritativo')+'\n'+extract('renderizarDueloAventuraAutoritativo'),c);return {c,animations,buttons};
 }
 test('only the server-selected forced letter burns; replay does not animate or deduct twice',()=>{

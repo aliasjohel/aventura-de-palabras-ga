@@ -6120,7 +6120,7 @@ function mostrarFinalAventuraAzrak() {
   teclado.classList.add("oculto");
   btnPista.classList.add("oculto");
   mensajePersonaje.classList.remove("oculto");
-  mensajePersonaje.textContent = "🏆 ¡Completaste Aventura de Palabras! Los cuatro mundos vuelven a estar unidos. Shadow eligió su propio camino junto a Aren y los guardianes.";
+  mensajePersonaje.textContent = "🏆 ¡Completaste Aren: Los cinco cristales! Los cuatro mundos vuelven a estar unidos. Shadow eligió su propio camino junto a Aren y los guardianes.";
   btnSiguiente.textContent = "🏠 Volver al menú";
   btnSiguiente.classList.remove("oculto");
 }

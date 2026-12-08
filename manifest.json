@@ -1,17 +1,23 @@
 {
   "id": "./",
-  "name": "Aventura de Palabras",
-  "short_name": "Aventura",
+  "name": "Aren: The Five Crystals",
+  "short_name": "Aren",
   "description": "Explorá mundos, resolvé palabras y enfrentá desafíos mágicos.",
-  "lang": "es-AR",
+  "lang": "en",
   "start_url": "./",
   "scope": "./",
   "display": "fullscreen",
-  "display_override": ["fullscreen", "standalone"],
+  "display_override": [
+    "fullscreen",
+    "standalone"
+  ],
   "orientation": "any",
   "background_color": "#061923",
   "theme_color": "#061923",
-  "categories": ["games", "education"],
+  "categories": [
+    "games",
+    "education"
+  ],
   "prefer_related_applications": false,
   "icons": [
     {

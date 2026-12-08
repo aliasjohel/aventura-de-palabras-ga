@@ -17,7 +17,7 @@ assert.ok(
 );
 assert.match(loader, /function cargarSupabase\(\)/);
 assert.match(loader, /document\.head\.appendChild\(script\)/);
-assert.match(loader, /Podés jugar sin conexión al contenido ya descargado/);
+assert.match(loader, /todavía no se comprobó la conexión con Supabase/);
 assert.match(app, /await globalThis\.AventuraOnline\?\.cargarSupabase\?\.\(\)/);
 
 assert.match(html, /id="estadoOfflineJuego"/);

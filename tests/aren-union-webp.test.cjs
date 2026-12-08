@@ -9,9 +9,9 @@ test('21 WebP assets are progressive-only; PNG masters remain identical to the p
  for(const n of ['ataque-v1','guardianes-v2','impacto-v1'])assert(!family.files.some(p=>p.endsWith('aren-union-'+n+'.webp')));
  for(const file of unionFiles){assert(file.endsWith('.webp'));assert(c.a.resources.includes(file));assert(!c.a.core.includes(file));const master=file.slice(2).replace(/\.webp$/,'.png');assert(!c.a.resources.includes('./'+master));assert(fs.readFileSync(path.join(root,master)).equals(cp.execFileSync('git',['show','9404dcf:'+master],{cwd:root,maxBuffer:8e6})));}
 });
-test('combat presentation and finishers remain byte-identical after resource URL normalization',()=>{
- const combat=s=>s.slice(s.indexOf('function pruebasTrajesActivas()'));assert.equal(combat(read('js/app.js')).replace(/(assets\/images\/trajes\/aren-union-[a-z0-9-]+)\.webp/g,'$1.png'),combat(old('js/app.js').replace(/\r\n/g,'\n')));
- const current=read('js/aren-union-preview.js').replaceAll('.webp','.png').replaceAll('(?:png|webp)','png');assert.equal(current,old('js/aren-union-preview.js').replace(/\r\n/g,'\n'));
+test('combat and finishers match the immediate public release outside the renamed completion title',()=>{
+ const published=file=>cp.execFileSync('git',['show','7989390:'+file],{cwd:root,encoding:'utf8',maxBuffer:16e6}).replace(/\r\n/g,'\n');
+ const before=published('js/app.js'),after=read('js/app.js').replace(/^.*mensajePersonaje.textContent = .*¡Completaste.*$/m,before.match(/^.*mensajePersonaje.textContent = .*¡Completaste.*$/m)[0]);assert.equal(after,before);assert.equal(read('js/aren-union-preview.js'),published('js/aren-union-preview.js'));
 });
 test('all original outfit pose selectors preserve the same logical paths; only Union changes extension',()=>{
  const store=require('../js/cosmetic-store.js'),m={exports:{}};vm.runInNewContext(old('js/cosmetic-store.js'),{module:m,exports:m.exports});const before=m.exports;

@@ -82,8 +82,8 @@ body.menu-entrada #pantallaMenu .estado-offline-juego { animation-delay: 5550ms;
 }
 .menu-logo-destello {
     position: absolute; inset: 0; overflow: hidden; pointer-events: none;
-    -webkit-mask: url('../assets/images/ui/menu-logo-fantasia-v2.webp') center / contain no-repeat;
-    mask: url('../assets/images/ui/menu-logo-fantasia-v2.webp') center / contain no-repeat;
+    -webkit-mask: none;
+    mask: none;
 }
 .menu-logo-destello::after {
     content: ''; position: absolute; inset: -20% auto -20% 0; width: 24%;
@@ -240,3 +240,20 @@ body:is(.menu-camara-inicio,.menu-camara-lista) #pantallaMenu .menu-paisaje .men
     #selectorModosJuego .tarjeta-modo-versus .modo-ilustracion b::before { animation: none; }
     #pantallaMenu .menu-contenido > :is(#btnVersus, #btnModosJuego, #btnRankingMenu, #btnTienda, #btnConfiguracion) { transition: none; }
 }
+
+/* Localized live lettering keeps the existing fantasy scene and crystal motion. */
+#pantallaMenu .menu-logo-arte { aspect-ratio: auto; padding: 3px 0 5px; }
+.aren-wordmark { display:block; font:700 clamp(2.8rem,10vw,4.2rem)/.92 Georgia,serif; letter-spacing:.025em; color:#ffe5a0; text-shadow:0 3px 2px #34180c,0 0 18px #ffc76b66; }
+.aren-crystal-title { display:block; margin-top:7px; font:700 clamp(.95rem,3.7vw,1.3rem)/1.2 Georgia,serif; color:#fff1cb; letter-spacing:.025em; text-shadow:0 2px 4px #000; }
+.aren-crystal-crown { display:flex; justify-content:center; align-items:center; gap:9px; margin:6px auto 0; }
+.aren-crystal { width:18px; height:25px; object-fit:contain; filter:drop-shadow(0 0 5px #74f7d3); animation:arenCrystalGlow 4s ease-in-out infinite; animation-play-state:var(--menu-motion); }
+.aren-crystal-1 { filter:hue-rotate(65deg) drop-shadow(0 0 5px #a6caff); animation-delay:-.8s; }
+.aren-crystal-2 { width:22px; height:30px; filter:hue-rotate(150deg) drop-shadow(0 0 5px #deb5ff); animation-delay:-1.6s; }
+.aren-crystal-3 { filter:hue-rotate(220deg) drop-shadow(0 0 5px #ffd6a0); animation-delay:-2.4s; }
+.aren-crystal-4 { filter:hue-rotate(285deg) drop-shadow(0 0 5px #fff4ad); animation-delay:-3.2s; }
+#pantallaMenu .menu-logo-destello { inset:0 5%; mask:none; -webkit-mask:none; border-radius:40%; mix-blend-mode:screen; }
+#pantallaMenu .studio { letter-spacing:.14em; font-size:clamp(.64rem,2.5vw,.84rem); }
+@keyframes arenCrystalGlow { 0%,100% { opacity:.75; transform:translateY(0); } 50% { opacity:1; transform:translateY(-3px); } }
+@media (max-height:450px) and (min-width:600px) { .aren-wordmark {font-size:2.8rem;} .aren-crystal-title {font-size:.95rem;} .aren-crystal-crown {margin-top:3px;} }
+@media (prefers-reduced-motion:reduce) { .aren-crystal {animation:none;} }
+html[data-effect-quality="reduced"] .aren-crystal {animation:none;}

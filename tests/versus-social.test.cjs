@@ -27,7 +27,7 @@ for (const id of [
   "listaAmigosVersus",
 ]) assert.match(html, new RegExp(`id="${id}"`));
 
-assert.match(client, /detectSessionInUrl: true/);
+assert.match(client, /detectSessionInUrl: !new URL[\s\S]*?has\('av_google_flow'\)/);
 assert.match(adapter, /auth\.updateUser\(/);
 assert.match(adapter, /auth\.refreshSession\(sesion\)/);
 assert.match(adapter, /claims\.is_anonymous === false/);

@@ -1,11 +1,11 @@
 {
-  "version": "0.4.21.3",
+  "version": "0.4.21.4",
   "platform": "pwa",
   "androidVersionCode": 23,
   "changes": [
-    "zafir-sticker-facing-both-players",
-    "cc0-real-claps-synchronized-with-sticker",
-    "cc0-short-cartoon-laugh"
+    "aren-five-crystals-localized-identity",
+    "ga-nexus-studios",
+    "compatible-pwa-display-name"
   ],
   "databaseMigrations": 0
 }

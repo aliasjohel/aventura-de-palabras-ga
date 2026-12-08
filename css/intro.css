@@ -238,3 +238,7 @@ body.intro-pendiente > .btn-saltar-narrativa {
     .intro-iniciada .intro-destello { animation-delay: 1.2s; animation-duration: 450ms; }
     .intro-iniciada .intro-logo { animation-delay: 1.3s; animation-duration: 350ms; }
 }
+
+/* Accommodate the three localized names and the longer studio credit. */
+.intro-logo-titulo { font-size:clamp(1.8rem,6.8vw,3.8rem); line-height:1.08; text-wrap:balance; padding:0 12px; }
+.intro-logo-estudio { letter-spacing:.22em; font-size:clamp(.65rem,2vw,1rem); padding:0 10px; }

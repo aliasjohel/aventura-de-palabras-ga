@@ -35,6 +35,9 @@ ctx.obtenerMundosPalabrasIdioma = () => aventura;
 ctx.obtenerBancoPalabrasAventura = () => aventura[ctx.escenarioActual].palabras;
 vm.createContext(ctx);
 vm.runInContext(functions, ctx);
+// Isolate the word-bank fixture from the live menu and account adapter.
+ctx.leerProgresoAventuraV2 = () => storage.get('progresoAventuraGA') ?? null;
+ctx.actualizarMenuPrincipal = () => {};
 // Every world completes two full cycles, crossing missions and reloads.
 for (let mundo = 0; mundo < 5; mundo++) {
   ctx.escenarioActual = mundo;

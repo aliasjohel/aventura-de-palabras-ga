@@ -3,7 +3,7 @@ test('progressive catalogue preserves every v368 resource while the core stays b
  const current={self:{addEventListener(){}},URL,Request,Response},old={self:{addEventListener(){}},URL,Request,Response};
  vm.runInNewContext(fs.readFileSync('sw.js','utf8')+'\nglobalThis.assets=RESOURCE_ASSETS;globalThis.core=CORE_ASSETS;',current);
  vm.runInNewContext(cp.execFileSync('git',['show','d3d0bf1:sw.js'],{encoding:'utf8'})+'\nglobalThis.assets=CORE_ASSETS;',old);
- for(const path of old.assets)assert(current.assets.includes(path),path);
+ for(const path of old.assets)assert(current.assets.includes(path)||(/\/aren-union-[a-z0-9-]+\.png$/.test(path)&&current.assets.includes(path.replace(/\.png$/,'.webp')))||(/\/rangos\/[a-z]+-v2\.png$/.test(path)&&current.assets.includes(path.replace('-v2.png','-v3.webp'))),path);
  assert.equal(new Set(current.core).size,current.core.length);
  assert(!current.core.some(p=>p.startsWith('./assets/images/tower-preview/')),'Optional outfit artwork must stay outside installation');
  assert(current.core.reduce((sum,p)=>sum+fs.statSync(p==='./'?'index.html':p).size,0)<15e6);

@@ -9,12 +9,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="theme-color" content="#061923">
     <meta name="description" content="Explorá mundos, resolvé palabras y enfrentá desafíos mágicos.">
-    <meta name="application-name" content="Aventura de Palabras">
+    <meta name="application-name" content="Aren: Los cinco cristales">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="Aventura">
-    <title>Aventura de Palabras - GA Games</title>
+    <meta name="apple-mobile-web-app-title" content="Aren">
+    <meta name="author" content="GA Nexus Studios">
+    <title>Aren: Los cinco cristales - GA Nexus Studios</title>
     <style>
         /* Evita que el menú llegue a verse antes de cargar los estilos de la introducción. */
         html {
@@ -56,7 +57,6 @@
     <link rel="stylesheet" href="css/prologue-cinematic.css?v=20260907-1">
     <link rel="stylesheet" href="css/intro.css?v=20261026-v387-menu3">
     <link rel="stylesheet" href="css/menu-fantasy.css?v=20261026-v387-menu6">
-    <link rel="preload" as="image" href="assets/images/ui/menu-logo-fantasia-v2.webp" type="image/webp">
     <link rel="stylesheet" href="css/tower-outfit-preview.css?v=20261104-towerposes1">
     <link rel="stylesheet" href="css/tower-rewards.css?v=20261106-towerrewards1">
     <link rel="stylesheet" href="css/menu-wallet.css?v=20261108-header-height4">
@@ -109,10 +109,10 @@
                 </button>
             </div>
             <div class="menu-contenido">
-                <h2 class="studio">GA Games</h2>
+                <h2 class="studio">GA Nexus Studios</h2>
                 <h1 class="titulo menu-logo">
-                    <span class="menu-logo-texto" data-i18n="menu.title">Aventura de Palabras</span>
-                    <span class="menu-logo-arte" aria-hidden="true" hidden><img src="assets/images/ui/menu-logo-fantasia-v2.webp" width="1280" height="512" alt="" decoding="async" fetchpriority="high"><span class="menu-logo-destello"></span></span>
+                    <span class="menu-logo-texto" data-i18n="menu.title">Aren: Los cinco cristales</span>
+                    <span class="menu-logo-arte" aria-hidden="true" hidden><span class="aren-wordmark">Aren:</span><span class="aren-crystal-title" data-i18n="menu.crystalTitle">Los cinco cristales</span><span class="aren-crystal-crown"><img class="aren-crystal aren-crystal-0" src="assets/images/intro/cristal-icono.png" width="32" height="44" alt="" decoding="async"><img class="aren-crystal aren-crystal-1" src="assets/images/intro/cristal-icono.png" width="32" height="44" alt="" decoding="async"><img class="aren-crystal aren-crystal-2" src="assets/images/intro/cristal-icono.png" width="32" height="44" alt="" decoding="async"><img class="aren-crystal aren-crystal-3" src="assets/images/intro/cristal-icono.png" width="32" height="44" alt="" decoding="async"><img class="aren-crystal aren-crystal-4" src="assets/images/intro/cristal-icono.png" width="32" height="44" alt="" decoding="async"></span><span class="menu-logo-destello"></span></span>
                 </h1>
                 <p class="subtitulo" data-i18n="menu.subtitle">Explorá mundos resolviendo palabras</p>
 
@@ -1399,7 +1399,7 @@
         <div id="modalPrologo" class="modal-prologo oculto" role="dialog" aria-modal="true"
             aria-labelledby="tituloPrologo">
             <div class="prologo-cine">
-                <header class="prologo-cabecera"><span>Aventura de Palabras</span><button id="prologoOmitir" type="button">Omitir</button></header>
+                <header class="prologo-cabecera"><span data-i18n="menu.title">Aren: Los cinco cristales</span><button id="prologoOmitir" type="button">Omitir</button></header>
                 <div class="prologo-ventana"><div id="prologoIlustracion" class="prologo-ilustracion" role="img" aria-label="Los cinco cristales iluminan un antiguo santuario."></div></div>
                 <div class="prologo-relato" aria-live="polite" aria-atomic="true">
                     <span id="prologoContador">1 / 4</span>
@@ -1418,7 +1418,7 @@
         <div id="modalIntroduccionMundo2" class="modal-prologo introduccion-mundo-2 oculto" role="dialog"
             aria-modal="true" aria-labelledby="tituloIntroduccionMundo2">
             <div class="tarjeta-prologo">
-                <p class="leyenda-prologo">Aventura de Palabras</p>
+                <p class="leyenda-prologo" data-i18n="menu.title">Aren: Los cinco cristales</p>
                 <h2 id="tituloIntroduccionMundo2">🌵 Mundo 2 – Desierto Perdido</h2>
 
                 <div class="texto-prologo">
@@ -1451,7 +1451,7 @@
         <div id="iconoActualizacionPwa" class="aviso-actualizacion-icono" aria-hidden="true">&#8635;</div>
         <div class="aviso-actualizacion-texto">
             <strong id="tituloActualizacionPwa">Actualizaci&oacute;n disponible</strong>
-            <span id="textoActualizacionPwa">Hay una nueva versi&oacute;n de Aventura de Palabras.</span>
+            <span id="textoActualizacionPwa">Hay una nueva versi&oacute;n de Aren: Los cinco cristales.</span>
             <div id="progresoActualizacionPwa" class="progreso-actualizacion-pwa" hidden>
                 <div class="progreso-actualizacion-cabecera">
                     <span id="detalleProgresoActualizacionPwa">Preparando descarga…</span>
@@ -1584,7 +1584,7 @@
                         <p id="mensajeAmigosVersus" class="mensaje-amigos-versus" role="status" aria-live="polite"></p>
                     </section></dialog>
     <dialog id="editorAvatar" aria-labelledby="tituloAvatar">
-        <header class="avatar-header"><div><small>AVENTURA DE PALABRAS</small><h2 id="tituloAvatar" data-i18n="menu.myProfile">Mi perfil</h2></div><button id="cerrarAvatar" type="button" data-i18n="menu.back">← Volver al menú</button></header>
+        <header class="avatar-header"><div><small data-i18n="menu.title">Aren: Los cinco cristales</small><h2 id="tituloAvatar" data-i18n="menu.myProfile">Mi perfil</h2></div><button id="cerrarAvatar" type="button" data-i18n="menu.back">← Volver al menú</button></header>
         <section class="perfil-cabecera" aria-label="Identidad del jugador" data-i18n-aria-label="profile.identity">
             <span id="avatarPreview"></span>
             <div class="perfil-identidad"><small data-i18n="profile.player">JUGADOR</small><h3 id="perfilNombre">Conectando…</h3><p class="perfil-id"><span data-i18n="profile.friendCode">Código de amigo:</span> <span id="perfilId" data-i18n="multiplayer.legacy.s5">Conectando…</span></p><p id="avatarDescripcion"></p></div>
@@ -1636,6 +1636,7 @@
     <script src="js/i18n-es-fallback.js?v=20261113-character-shop1"></script>
     <script src="js/i18n-ui.js?v=20261024-v387-security2"></script>
     <script src="js/narrative-i18n.js?v=20261015-narrative-1"></script>
+    <script src="js/game-brand.js"></script>
     <script src="js/i18n-settings.js?v=20261015-3b-1"></script>
     <script src="js/cosmetic-store.js?v=20261113-access-preparation1"></script>
     <script src="js/adventure-sync-v2.js?v=20261119-performance1"></script>

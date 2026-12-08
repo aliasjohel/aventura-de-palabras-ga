@@ -1,5 +1,5 @@
 {
-  "title": "Aventura de Palabras",
+  "title": "Aren: Los cinco cristales",
   "subtitle": "Explorá mundos resolviendo palabras",
   "adventure": "🗺️ Aventura",
   "modes": "⚔️ Modos de juego",
@@ -58,5 +58,7 @@
   "singleAdventure": "UN JUGADOR · AVENTURA",
   "adventureTitle": "Aventura",
   "adventureDescription": "Acompañá a Aren, descubrí los cinco mundos y reuní los cristales.",
-  "enterAdventure": "Explorar los mundos"
+  "enterAdventure": "Explorar los mundos",
+  "crystalTitle": "Los cinco cristales",
+  "introLabel": "Presentación de Aren: Los cinco cristales"
 }

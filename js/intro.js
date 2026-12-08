@@ -1,4 +1,4 @@
-// Secuencia de inicio oficial de Aventura de Palabras.
+// Secuencia de inicio oficial de Aren: Los cinco cristales.
 // Todo el comportamiento vive aquí para poder evolucionarlo sin tocar el juego.
 (() => {
   "use strict";
@@ -18,7 +18,8 @@
   intro.id = "introOficial";
   intro.className = "intro-oficial";
   intro.setAttribute("role", "img");
-  intro.setAttribute("aria-label", "Presentación de Aventura de Palabras");
+  intro.setAttribute("data-i18n-aria-label", "menu.introLabel");
+  intro.setAttribute("aria-label", "Presentación de Aren: Los cinco cristales");
   intro.innerHTML = `
     <div class="intro-escena" aria-hidden="true">
       <div class="intro-resplandor"></div>
@@ -27,8 +28,8 @@
       <img class="intro-cristal" src="assets/images/intro/cristal-icono.png" alt="">
       <div class="intro-destello"></div>
       <div class="intro-logo">
-        <span class="intro-logo-titulo">Aventura de Palabras</span>
-        <span class="intro-logo-estudio">GA Games</span>
+        <span class="intro-logo-titulo" data-i18n="menu.title">Aren: Los cinco cristales</span>
+        <span class="intro-logo-estudio">GA Nexus Studios</span>
       </div>
     </div>
   `;
@@ -50,6 +51,7 @@
   });
 
   document.body.prepend(intro);
+  globalThis.I18n?.ready.then(() => globalThis.I18n.apply(intro));
 
   const sonidoMagico = GameAudio.create("assets/sounds/cristal-casilla.mp3");
   const musicaMenu = globalThis.musicaMenuAventura
